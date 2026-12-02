@@ -69,7 +69,7 @@
       </div>
       <div class="hero-stat-divider"></div>
       <div class="hero-stat-item">
-        <span class="hero-stat-num" data-target="12">0</span><span class="stat-plus">+</span>
+        <span class="hero-stat-num" data-target="13">0</span><span class="stat-plus">+</span>
         <span class="hero-stat-label">制作実績</span>
       </div>
       <div class="hero-stat-divider"></div>
@@ -311,6 +311,54 @@
     </div>
     
     <div class="works-grid">
+      <article class="work-card">
+        <div class="work-mockup-wrapper">
+          <div class="mockup-laptop">
+            <div class="laptop-screen">
+              <img src="images/work-komorebi-sitter.jpg" alt="PC表示" loading="lazy">
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="mockup-phone">
+            <div class="phone-screen">
+              <img src="images/work-komorebi-sitter-sp.jpg" alt="スマホ表示" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-tag-new">キッズ＆ベビーシッター LP</span>
+          <h4 class="work-title-new">キッズ＆ベビーシッター 初回お試しプラン LP制作</h4>
+          <div class="work-actions">
+            <a href="https://akimotow0810.github.io/komorebi-sitter-lp/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
+            <button class="btn-detail" data-modal="modal-komorebi-sitter">▼ 制作意図はこちら</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-mockup-wrapper">
+          <div class="mockup-laptop">
+            <div class="laptop-screen">
+              <img src="images/work-days-optical.jpg" alt="PC表示" loading="lazy">
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="mockup-phone">
+            <div class="phone-screen">
+              <img src="images/work-days-optical-sp.jpg" alt="スマホ表示" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-tag-new">メガネ・アイウェア LP</span>
+          <h4 class="work-title-new">レンズ込みメガネセット 販促LP制作</h4>
+          <div class="work-actions">
+            <a href="https://akimotow0810.github.io/days-optical-lp/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
+            <button class="btn-detail" data-modal="modal-days-optical">▼ 制作意図はこちら</button>
+          </div>
+        </div>
+      </article>
+
       <article class="work-card">
         <div class="work-mockup-wrapper">
           <div class="mockup-laptop">
@@ -592,6 +640,47 @@
 
 <!-- モーダルウィンドウのHTML群 -->
 <div class="works-modals">
+  <div class="works-modal" id="modal-komorebi-sitter" role="dialog" aria-modal="true" aria-labelledby="modal-komorebi-sitter-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <h3 id="modal-komorebi-sitter-title">キッズ＆ベビーシッター 初回お試しプラン LP制作</h3>
+      <p class="modal-subtitle">こもれびシッター（KOMOREBI SITTER）初回お試しプラン サンプルLP</p>
+      <div class="modal-body">
+        <p>親子がそれぞれ自分らしく過ごせる時間を応援する、キッズ＆ベビーシッターの初回お試しプラン（3時間9,900円・税込）訴求ランディングページです。温かみのあるブラウンを軸に、パステルイエロー・ミントグリーン・コーラルピンクと波線境界で親しみやすさと安心感を両立させました。</p>
+        <h4>主な実装・工夫</h4>
+        <ul>
+          <li>2分割斜めホワイト帯のファーストビュー、金色メダルバッジ、オリジナルマスコットSVG、お悩み共感半円、4つのメリット（POINT 01〜04）、お客様の声（スタッフ返信付き）、キャンセルポリシー3社比較までを一貫設計</li>
+          <li>ご利用時間・兄弟割引（50%OFF）・こども家庭庁ベビーシッター割引券（2,200円×枚数）をリアルタイム計算し、予約フォームへそのまま引き継げる料金シミュレーターを実装</li>
+          <li>サービス指針 3H・注意事項・FAQのアコーディオン開閉、保育レポート全体サンプルの拡大モーダル、バリデーション＆完了モーダル付きWeb予約フォームを実装</li>
+          <li>PC右下フローティングCTAおよびスマートフォン下部固定CTAバーによるコンバージョン導線の最適化</li>
+        </ul>
+        <h4>使用技術・ツール</h4>
+        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / レスポンシブ対応 / GitHub Pages</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="works-modal" id="modal-days-optical" role="dialog" aria-modal="true" aria-labelledby="modal-days-optical-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <h3 id="modal-days-optical-title">レンズ込みメガネセット 販促LP制作</h3>
+      <p class="modal-subtitle">DAYS OPTICAL サンプルLP</p>
+      <div class="modal-body">
+        <p>「度付き薄型レンズ込みで4,980円〜」のメガネセットを訴求する、アイウェアブランド向けの販促LPです。「メガネを服のように、その日の気分で着替える」をコンセプトに、方眼紙の背景・斜めのカラーブロック・手書き風の英字ラベルで、手に取りやすいカジュアルな世界観を作りました。低価格でも不安なく買えるよう、スタイル提案から料金・保証・購入の流れまでを順に伝える構成にしています。</p>
+        <h4>主な実装・工夫</h4>
+        <ul>
+          <li>4スタイルのモデル写真を斜めのパネルで並べたFVと、ナチュラル・スマート・クラシック・モードのシーン別コーデ提案</li>
+          <li>3問の回答から合うフレームを判定し、該当シーンへ案内する「30秒フレーム診断」</li>
+          <li>スクロールに合わせて伸びる、3つの安心保証の期間タイムラインバー</li>
+          <li>3プライスの料金表、FAQアコーディオン、スマホ用の下部固定CTA（店舗検索・診断）</li>
+          <li>写真はすべて画像生成AI（FLUX.1）で作成</li>
+        </ul>
+        <h4>使用技術・ツール</h4>
+        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / FLUX.1（画像生成） / レスポンシブ対応 / GitHub Pages</p>
+      </div>
+    </div>
+  </div>
+
   <div class="works-modal" id="modal-lumiere-dental" role="dialog" aria-modal="true" aria-labelledby="modal-lumiere-dental-title">
     <div class="modal-content">
       <button class="modal-close" aria-label="閉じる">&times;</button>
@@ -835,7 +924,7 @@
         </div>
         <div class="about-stat-sep"></div>
         <div class="about-stat-item">
-          <span class="about-stat-num">12<span class="about-stat-unit">+</span></span>
+          <span class="about-stat-num">13<span class="about-stat-unit">+</span></span>
           <span class="about-stat-label">制作実績</span>
         </div>
         <div class="about-stat-sep"></div>
