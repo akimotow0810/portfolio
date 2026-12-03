@@ -69,7 +69,7 @@
       </div>
       <div class="hero-stat-divider"></div>
       <div class="hero-stat-item">
-        <span class="hero-stat-num" data-target="13">0</span><span class="stat-plus">+</span>
+        <span class="hero-stat-num" data-target="14">0</span><span class="stat-plus">+</span>
         <span class="hero-stat-label">制作実績</span>
       </div>
       <div class="hero-stat-divider"></div>
@@ -494,6 +494,30 @@
         <div class="work-mockup-wrapper">
           <div class="mockup-laptop">
             <div class="laptop-screen">
+              <img src="images/work-arcs-realty.jpg" alt="PC表示" loading="lazy">
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="mockup-phone">
+            <div class="phone-screen">
+              <img src="images/work-arcs-realty-sp.jpg" alt="スマホ表示" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-tag-new">不動産ディベロッパー コーポレートサイト</span>
+          <h4 class="work-title-new">収益型マンション総合ディベロッパー コーポレートサイト制作</h4>
+          <div class="work-actions">
+            <a href="https://akimotow0810.github.io/arcs-realty/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
+            <button class="btn-detail" data-modal="modal-arcs-realty">▼ 制作意図はこちら</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <div class="work-mockup-wrapper">
+          <div class="mockup-laptop">
+            <div class="laptop-screen">
               <img src="https://storage.googleapis.com/studio-design-asset-files/projects/7kad3Rbzq3/s-5200x2925_v-frms_webp_e30ff65c-43ce-48e1-8f8a-70b7c3743ccb_middle.webp" alt="PC表示" loading="lazy">
             </div>
             <div class="laptop-base"></div>
@@ -777,6 +801,26 @@
         </ul>
         <h4>使用技術・ツール</h4>
         <p class="modal-tags">HTML5 / CSS3 / JavaScript / Adobe XD</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="works-modal" id="modal-arcs-realty" role="dialog" aria-modal="true" aria-labelledby="modal-arcs-realty-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <h3 id="modal-arcs-realty-title">収益型マンション総合ディベロッパー コーポレートサイト制作</h3>
+      <p class="modal-subtitle">株式会社アークス・リアルティ（ARCS REALTY Inc.）架空コーポレートサイト</p>
+      <div class="modal-body">
+        <p>収益型マンションの企画・開発・販売・管理・仲介・自社所有を一気通貫で手がける総合不動産ディベロッパーを想定し、Next.js + Tailwind CSS + TypeScript で新規構築したマルチページ型コーポレートサイトです。白・ディープロイヤルブルー・ビビッドオレンジの洗練された配色と、余白とタイポグラフィで魅せる「引き算のラグジュアリー」を軸に設計しました。</p>
+        <h4>主な実装・工夫</h4>
+        <ul>
+          <li>Three.js（WebGL）による3Dワイヤーフレーム建築タワー群とマウス追従インタラクション、オリジナル建築シンボルマークのオープニングローダー演出</li>
+          <li>LenisスムーズスクロールとGSAP ScrollTriggerを同期させ、アウトラインから塗りつぶしへ遷移する巨大見出し、ダブルカーテン画像リビール、実績数値カウントアップを実装</li>
+          <li>6つの一貫事業バリューチェーンを光粒子が周回するSVGエコシステム図解と縦スクロール連動のピン留め横スクロールカードで表現</li>
+          <li>メガドロップダウン＆全面ディレクトリメニュー、Featureスプリットカルーセル＆フィルター付き物件実績ギャラリー（詳細モーダル）、バリデーション・確認ステップ付きお問い合わせフォーム、下層6ページを実装</li>
+        </ul>
+        <h4>使用技術・ツール</h4>
+        <p class="modal-tags">Next.js (App Router) / TypeScript / Tailwind CSS / GSAP (ScrollTrigger) / Lenis / Three.js / Framer Motion / GitHub Pages</p>
       </div>
     </div>
   </div>
