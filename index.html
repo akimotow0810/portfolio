@@ -69,7 +69,7 @@
       </div>
       <div class="hero-stat-divider"></div>
       <div class="hero-stat-item">
-        <span class="hero-stat-num" data-target="14">0</span><span class="stat-plus">+</span>
+        <span class="hero-stat-num" data-target="15">0</span><span class="stat-plus">+</span>
         <span class="hero-stat-label">制作実績</span>
       </div>
       <div class="hero-stat-divider"></div>
@@ -612,15 +612,39 @@
     </div>
   </div>
 
-  <!-- EC・商品ページ制作サブセクション -->
+  <!-- Webアプリ開発サブセクション -->
   <div class="works-subsection">
     <div class="subsection-header">
-      <span class="subsection-eyebrow">WORKS - EC & PRODUCT PAGE</span>
-      <h3 class="subsection-title">EC・商品ページ制作</h3>
-      <p class="subsection-desc">成果を最大化するECプラットフォームやWebアプリの制作事例です。</p>
+      <span class="subsection-eyebrow">WORKS - WEB APP</span>
+      <h3 class="subsection-title">制作事例：Webアプリ開発</h3>
+      <p class="subsection-desc">業務システム・ECプラットフォーム・スポーツ記録アプリなどのWebアプリ制作事例です。</p>
     </div>
     
-    <div class="works-grid works-grid--ec">
+    <div class="works-grid">
+      <article class="work-card">
+        <div class="work-mockup-wrapper">
+          <div class="mockup-laptop">
+            <div class="laptop-screen">
+              <img src="images/work-shonen-yakyu-score.jpg" alt="PC表示" loading="lazy">
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="mockup-phone">
+            <div class="phone-screen">
+              <img src="images/work-shonen-yakyu-score-sp.jpg" alt="スマホ表示" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <span class="work-tag-new">Webアプリ / PWA・フルスタック</span>
+          <h4 class="work-title-new">少年野球スコア管理 Webアプリ</h4>
+          <div class="work-actions">
+            <a href="https://shonen-yakyu-score.vercel.app" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
+            <button class="btn-detail" data-modal="modal-shonen-yakyu-score">▼ 制作意図はこちら</button>
+          </div>
+        </div>
+      </article>
+
       <article class="work-card work-card--ec">
         <div class="work-mockup-wrapper work-mockup-wrapper--ec">
           <div class="mockup-phone-ec font-view">
@@ -884,6 +908,28 @@
     </div>
   </div>
 
+  <div class="works-modal" id="modal-shonen-yakyu-score" role="dialog" aria-modal="true" aria-labelledby="modal-shonen-yakyu-score-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <h3 id="modal-shonen-yakyu-score-title">少年野球スコア管理 Webアプリ</h3>
+      <p class="modal-subtitle">「少年野球スコア」— 早稲田式スコアブック自動作図・成績集計・チーム共有対応 PWA</p>
+      <div class="modal-body">
+        <p>少年野球チームの監督・保護者・お当番さん（スコア係）が、グラウンドで片手・1球ごとに素早く入力できるモバイルファーストのスコア管理Webアプリです。入力した投球・打席・走塁のイベントログから早稲田式スコアブックと年間・通算成績を自動生成し、屋外でも見やすい高コントラスト配色とレスポンシブ設計で使いやすさを追求しました。</p>
+        <h4>主な実装・工夫</h4>
+        <ul>
+          <li>イベントログ再生エンジンによる早稲田式スコアブックの自動作図と、A4/A3横向き印刷・PDF出力対応</li>
+          <li>打撃・投手・チーム成績の自動集計（年度別・通算、並べ替え対応）およびUTF-8 BOM付きCSV出力</li>
+          <li>高学年・低学年の1日／7日間ルールに応じた球数制限の自動判定と警告表示</li>
+          <li>Supabaseによる複数端末での共有・差分同期（試合ごとに入力端末を1台に制御するロック＆引き継ぎ機能付き）</li>
+          <li>お当番さんがアカウント登録なしで参加できる招待リンク機能と、保護者向けの閲覧専用共有リンク（選手名の伏せ方設定対応）</li>
+          <li>Service WorkerとIndexedDBにより、電波の届かないグラウンドでもオフライン起動・入力でき、通信復帰時に自動同期するPWA構成</li>
+        </ul>
+        <h4>使用技術・ツール</h4>
+        <p class="modal-tags">Next.js / React / TypeScript / Tailwind CSS / Supabase / IndexedDB / PWA / Vercel</p>
+      </div>
+    </div>
+  </div>
+
   <div class="works-modal" id="modal-madamis" role="dialog" aria-modal="true" aria-labelledby="modal-madamis-title">
     <div class="modal-content">
       <button class="modal-close" aria-label="閉じる">&times;</button>
@@ -970,7 +1016,7 @@
         </div>
         <div class="about-stat-sep"></div>
         <div class="about-stat-item">
-          <span class="about-stat-num">13<span class="about-stat-unit">+</span></span>
+          <span class="about-stat-num">15<span class="about-stat-unit">+</span></span>
           <span class="about-stat-label">制作実績</span>
         </div>
         <div class="about-stat-sep"></div>

@@ -1053,6 +1053,7 @@ section {
   font-size: 1.45rem;
   font-weight: 700;
   margin: 0 0 6px;
+  padding-right: 36px;
   color: #0f172a;
 }
 .modal-subtitle {
