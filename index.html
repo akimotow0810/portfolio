@@ -302,6 +302,52 @@
     <p class="section-subtitle">これまでの制作実績</p>
   </div>
 
+  <!-- 自社サービス サブセクション -->
+  <div class="works-subsection">
+    <div class="subsection-header">
+      <span class="subsection-eyebrow">WORKS - OWN SERVICE</span>
+      <h3 class="subsection-title">自社サービス：企画・開発・運営</h3>
+      <p class="subsection-desc">受託制作ではなく、自ら企画して公開・運営しているサービスです。</p>
+    </div>
+
+    <article class="service-feature">
+      <div class="service-feature-visual">
+        <div class="mockup-laptop">
+          <div class="laptop-screen">
+            <img src="images/work-ai-uranai.jpg" alt="『星のヒント』サービスサイトの画面" loading="lazy">
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+      </div>
+
+      <div class="service-feature-body">
+        <div class="service-badges">
+          <span class="service-badge service-badge--live"><span class="live-dot" aria-hidden="true"></span>運営中</span>
+          <span class="service-badge">LINE公式アカウント</span>
+          <span class="service-badge">月額サブスク</span>
+        </div>
+
+        <h4 class="service-feature-title">LINE AI占い『星のヒント』</h4>
+        <p class="service-feature-lead">LINEで話しかけるだけで、AI占い師「澪（みお）」が鑑定する占いサービスです。企画からデザイン、LINEボット・決済・サーバーの構築、公開後の運用まで、一人で手がけています。</p>
+
+        <ul class="service-points">
+          <li><strong>7種類の占術</strong><span>タロット・西洋占星術・四柱推命・数秘術など</span></li>
+          <li><strong>4つの料金プラン</strong><span>無料〜月額¥4,980。Stripeで月額課金・解約まで自動化</span></li>
+          <li><strong>LINE内マイページ</strong><span>LIFFで鑑定履歴や運勢の推移を確認</span></li>
+          <li><strong>相談内容の安全配慮</strong><span>深刻な相談を検知し、専門の相談窓口を案内</span></li>
+        </ul>
+
+        <p class="service-role"><span>担当範囲</span>企画 / UI・LPデザイン / バックエンド開発 / 決済連携 / インフラ構築・運用</p>
+
+        <div class="service-actions">
+          <a href="https://lin.ee/OBc87Mb" target="_blank" rel="noopener" class="btn-service-primary">LINEで試してみる（友だち追加）</a>
+          <a href="https://akimotow0810.github.io/ai-uranai-lp/" target="_blank" rel="noopener" class="btn-service-secondary">サービスサイトを見る</a>
+          <button class="btn-service-secondary" data-modal="modal-ai-uranai">▼ 開発の詳細</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
   <!-- LP実績サブセクション -->
   <div class="works-subsection">
     <div class="subsection-header">
@@ -379,30 +425,6 @@
           <div class="work-actions">
             <a href="https://akimotow0810.github.io/lumiere-dental-lp/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
             <button class="btn-detail" data-modal="modal-lumiere-dental">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-ai-uranai.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-ai-uranai.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">AI占いサービス LP</span>
-          <h4 class="work-title-new">LINE AI占い『星のヒント』サービスLP</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/ai-uranai-lp/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-ai-uranai">▼ 制作意図はこちら</button>
           </div>
         </div>
       </article>
@@ -752,19 +774,26 @@
   <div class="works-modal" id="modal-ai-uranai" role="dialog" aria-modal="true" aria-labelledby="modal-ai-uranai-title">
     <div class="modal-content">
       <button class="modal-close" aria-label="閉じる">&times;</button>
-      <h3 id="modal-ai-uranai-title">LINE AI占い『星のヒント』サービスLP</h3>
-      <p class="modal-subtitle">AI占い師『澪（みお）』 LINEミニサービス 紹介LP</p>
+      <h3 id="modal-ai-uranai-title">LINE AI占い『星のヒント』</h3>
+      <p class="modal-subtitle">自社サービス｜企画・開発・運営</p>
       <div class="modal-body">
-        <p>LINE上で動くAI占いサービス『星のヒント』の紹介ランディングページです。企画・コピーライティング・デザイン・実装まで一貫して担当しました。AI占い師「澪（みお）」の世界観を、神秘的な夜空と水晶玉のビジュアルで表現しています。</p>
-        <h4>主な実装・工夫</h4>
+        <p>LINEの公式アカウントに話しかけるだけで、AI占い師「澪（みお）」が鑑定する占いサービスです。サービスの企画から、LP・LINEボット・決済・マイページの開発、サーバーの構築と公開後の運用まで、一人で担当しています。</p>
+        <h4>サービスの仕組み</h4>
         <ul>
-          <li>Tailwind CSS によるダークテーマ×ゴールドの世界観構築とフルレスポンシブ対応</li>
-          <li>ヒーロー・占術紹介・料金プラン・FAQ・CTAまでを1ページで完結させる導線設計</li>
-          <li>「友だち追加 → LINEで無料鑑定」へ自然につなぐ複数CTA配置</li>
-          <li>サービス本体（FastAPI + Claude API + LIFFマイページ）と連携する紹介窓口として構築</li>
+          <li>LINEで届いたメッセージをサーバーで受け取り、相談内容と占術に合わせて Claude API で鑑定文を生成</li>
+          <li>7種類の占術（タロット・西洋占星術・四柱推命・数秘術・九星気学・血液型相性・干支どうぶつ占い）に対応</li>
+          <li>無料〜月額¥4,980の4プラン。Stripe で申し込み・プラン反映・解約までを自動化</li>
+          <li>LINE内で開くマイページ（LIFF）で、鑑定履歴や運勢の推移をグラフで確認</li>
+        </ul>
+        <h4>運用で工夫していること</h4>
+        <ul>
+          <li>深刻な相談を検知した場合は占いを止め、専門の相談窓口を案内する安全設計</li>
+          <li>同じメッセージの二重処理を防ぐ仕組みと、鑑定の待ち行列によるAPI障害時の再試行</li>
+          <li>プランごとの利用回数の管理と、上限到達時のアップグレード案内</li>
+          <li>Google Cloud の無料枠と自動HTTPSで、低コストで安定運用</li>
         </ul>
         <h4>使用技術・ツール</h4>
-        <p class="modal-tags">HTML5 / Tailwind CSS / JavaScript / FastAPI / Claude API / LIFF / GitHub Pages</p>
+        <p class="modal-tags">Python / FastAPI / Claude API / LINE Messaging API / LIFF / React / TypeScript / Stripe / PostgreSQL（Supabase）/ Google Cloud / Caddy / Tailwind CSS</p>
       </div>
     </div>
   </div>
