@@ -3,777 +3,955 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AKIMOTO | Java・Web制作 フリーランスエンジニア</title>
-<meta name="description" content="Java開発・Web制作・プログラミング指導に対応するフリーランスエンジニア。官公庁向けサイト改修経験あり。小〜中規模の案件を丁寧にサポートします。">
+<title>AKIMOTO | ITコンサルタント・Java・Web制作 フリーランスエンジニア</title>
+<meta name="description" content="ITストラテジスト保有。Java開発・Web制作・AIサービス開発・プログラミング指導に対応するフリーランスエンジニアAKIMOTOのポートフォリオ。上流設計から実装・運用まで一貫対応します。">
+<meta name="theme-color" content="#05070d">
+
+<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="css/style.css">
+
+<!-- Rich Animation Libraries (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
-<body>
+<body class="is-loading">
 
-<!-- Preloader -->
+<!-- Film Grain & Ambient Grid Overlay -->
+<div class="noise-overlay" aria-hidden="true"></div>
+<div class="ambient-grid" aria-hidden="true"></div>
+
+<!-- Cinematic Preloader -->
 <div id="preloader" aria-hidden="true">
-  <div class="pl-inner">
-    <div class="pl-logo">A<span>.</span></div>
-    <div class="pl-bar"><div class="pl-fill"></div></div>
-    <p class="pl-text">Loading</p>
+  <div class="pl-curtain pl-curtain--top"></div>
+  <div class="pl-curtain pl-curtain--bottom"></div>
+  <div class="pl-content">
+    <div class="pl-frame">
+      <span class="pl-corner tl"></span>
+      <span class="pl-corner tr"></span>
+      <span class="pl-corner bl"></span>
+      <span class="pl-corner br"></span>
+      <div class="pl-brand">
+        <span class="pl-char">A</span><span class="pl-char">K</span><span class="pl-char">I</span><span class="pl-char">M</span><span class="pl-char">O</span><span class="pl-char">T</span><span class="pl-char">O</span><span class="pl-char pl-dot">.</span>
+      </div>
+      <div class="pl-meta">
+        <span class="pl-status">INITIALIZING EXPERIENCE</span>
+        <span class="pl-percent" id="plPercent">00%</span>
+      </div>
+      <div class="pl-bar"><div class="pl-fill" id="plFill"></div></div>
+    </div>
   </div>
 </div>
 
-<!-- Custom cursor -->
+<!-- Intelligent Custom Cursor -->
 <div id="cursor-dot" aria-hidden="true"></div>
-<div id="cursor-ring" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true">
+  <span id="cursor-label"></span>
+</div>
 
-<div class="scroll-progress" id="scrollProgress"></div>
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+<!-- Floating Glass Navbar -->
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
-    <a href="#hero" class="nav-logo">AKIMOTO<span>.</span></a>
-    <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <a href="#hero" class="nav-logo magnetic" data-strength="0.25" data-cursor="TOP">
+      <span class="nav-logo-mark" aria-hidden="true"></span>
+      AKIMOTO<span class="accent-dot">.</span>
+    </a>
+
+    <button class="nav-toggle" aria-label="メニューを開く" aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
     </button>
+
     <ul class="nav-links">
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#certs">Certs</a></li>
-      <li><a href="#works">Works</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
+      <li><a href="#skills" class="nav-link" data-scramble="Skills">Skills</a></li>
+      <li><a href="#certs" class="nav-link" data-scramble="Certs">Certs</a></li>
+      <li><a href="#works" class="nav-link" data-scramble="Works">Works</a></li>
+      <li><a href="#about" class="nav-link" data-scramble="About">About</a></li>
+      <li><a href="#process" class="nav-link" data-scramble="Process">Process</a></li>
+      <li><a href="#faq" class="nav-link" data-scramble="FAQ">FAQ</a></li>
+      <li>
+        <a href="#contact" class="nav-cta magnetic" data-strength="0.3" data-cursor="TALK">
+          <span>Contact</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </li>
     </ul>
   </div>
 </nav>
 
+<!-- ==================== HERO SECTION ==================== -->
 <section id="hero" class="hero-section">
-<header class="hero">
-  <div class="hero-bg-blob" aria-hidden="true"></div>
+  <!-- Interactive Three.js WebGL Canvas -->
+  <canvas id="hero-webgl" aria-hidden="true"></canvas>
+  <!-- Ambient Glow Orbs -->
+  <div class="hero-glow hero-glow--1" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow--2" aria-hidden="true"></div>
 
-  <div class="hero-content">
-    <span class="hero-tag">IT CONSULTANT &amp; WEB DEVELOPER</span>
-    <h1><span class="name-accent">AKIMOTO</span><span class="name-dot">.</span></h1>
-    <p class="hero-catch">Java・Web制作で、<br>ビジネスを加速します。</p>
-    <p class="hero-sub">官公庁から中小企業・地域の団体まで、規模を問わず丁寧に対応。<br>要件定義・設計・実装・納品まで一貫してお任せいただけます。</p>
-    <div class="hero-ctas">
-      <a href="#works" class="cta">
-        実績を見る
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-      <a href="#contact" class="cta cta--outline">お問い合わせ</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat-item">
-        <span class="hero-stat-num" data-target="3">0</span><span class="stat-plus">年</span>
-        <span class="hero-stat-label">開発実務経験</span>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-tag-wrap hero-anim">
+        <span class="hero-tag">
+          <span class="tag-pulse" aria-hidden="true"></span>
+          <span class="scramble-text" data-text="IT CONSULTANT & WEB DEVELOPER">IT CONSULTANT &amp; WEB DEVELOPER</span>
+        </span>
       </div>
-      <div class="hero-stat-divider"></div>
-      <div class="hero-stat-item">
-        <span class="hero-stat-num" data-target="15">0</span><span class="stat-plus">+</span>
-        <span class="hero-stat-label">制作実績</span>
-      </div>
-      <div class="hero-stat-divider"></div>
-      <div class="hero-stat-item">
-        <span class="hero-stat-num" data-target="6">0</span>
-        <span class="hero-stat-label">保有資格</span>
-      </div>
-    </div>
-  </div>
 
-  <div class="hero-visual" aria-hidden="true">
-    <!-- Browser Mockup -->
-    <div class="hero-mockup">
-      <div class="mockup-bar">
-        <span class="mockup-dot r"></span>
-        <span class="mockup-dot y"></span>
-        <span class="mockup-dot g"></span>
-        <div class="mockup-url">akimotow0810.github.io/lia-website</div>
-      </div>
-      <div class="mockup-screen">
-        <img src="https://storage.googleapis.com/studio-design-asset-files/projects/7kad3Rbzq3/s-5200x2925_v-frms_webp_e30ff65c-43ce-48e1-8f8a-70b7c3743ccb_middle.webp" alt="制作実績サイト" loading="eager">
-      </div>
-    </div>
-    <!-- Floating badges -->
-    <div class="hero-badge badge-1">
-      <span class="badge-icon">🏆</span>
-      <div>
-        <div class="badge-title">ITストラテジスト</div>
-        <div class="badge-sub">IPA 最高位資格</div>
-      </div>
-    </div>
-    <div class="hero-badge badge-2">
-      <div class="badge-live"></div>
-      <div>
-        <div class="badge-title">フルリモート対応</div>
-        <div class="badge-sub">全国どこでも OK</div>
-      </div>
-    </div>
-    <div class="hero-badge badge-3">
-      <span class="badge-icon">⚡</span>
-      <div>
-        <div class="badge-title">Java Gold 保有</div>
-        <div class="badge-sub">Oracle 認定</div>
-      </div>
-    </div>
-  </div>
+      <h1 class="hero-title" aria-label="AKIMOTO.">
+        <span class="hero-title-line">
+          <span class="split-chars name-gradient">AKIMOTO</span><span class="name-dot">.</span>
+        </span>
+      </h1>
 
-  <div class="hero-scroll-indicator" aria-hidden="true">
-    <span>SCROLL</span>
-    <div class="scroll-line"></div>
-  </div>
-</header>
+      <p class="hero-catch hero-anim">
+        戦略から実装まで。<br>
+        <span class="catch-highlight">Java・Web制作・AI開発</span>で、<br>
+        ビジネスを次の次元へ加速する。
+      </p>
+
+      <p class="hero-sub hero-anim">
+        官公庁から中小企業・地域の団体まで、規模を問わず丁寧に対応。<br>
+        ITストラテジストの上流設計力と、最新フロントエンド・バックエンド実装力で、要件定義から納品・運用まで一貫してお任せいただけます。
+      </p>
+
+      <div class="hero-ctas hero-anim">
+        <a href="#works" class="btn-primary magnetic" data-strength="0.3" data-cursor="EXPLORE">
+          <span class="btn-bg"></span>
+          <span class="btn-content">
+            実績を見る
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+        <a href="#contact" class="btn-ghost magnetic" data-strength="0.25" data-cursor="CONTACT">
+          <span>お問い合わせ</span>
+        </a>
+      </div>
+
+      <div class="hero-stats hero-anim">
+        <div class="hero-stat-item">
+          <div class="hero-stat-val">
+            <span class="hero-stat-num" data-target="3">0</span><span class="stat-plus">年+</span>
+          </div>
+          <span class="hero-stat-label">開発実務経験</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-val">
+            <span class="hero-stat-num" data-target="15">0</span><span class="stat-plus">+</span>
+          </div>
+          <span class="hero-stat-label">制作・開発実績</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-val">
+            <span class="hero-stat-num" data-target="6">0</span><span class="stat-plus">資格</span>
+          </div>
+          <span class="hero-stat-label">IT国家・認定資格</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive 3D Showcase Stage -->
+    <div class="hero-visual hero-anim">
+      <div class="stage-orbit-ring" aria-hidden="true"></div>
+      <div class="hero-stage tilt-card" data-tilt-max="10" data-cursor="PREVIEW">
+        <div class="stage-glare" aria-hidden="true"></div>
+        <div class="mockup-bar">
+          <div class="mockup-dots">
+            <span class="mockup-dot r"></span>
+            <span class="mockup-dot y"></span>
+            <span class="mockup-dot g"></span>
+          </div>
+          <div class="mockup-url" id="heroMockupUrl">akimotow0810.github.io/arcs-realty</div>
+          <span class="mockup-live-pill">LIVE</span>
+        </div>
+        <div class="mockup-screen">
+          <img src="images/work-arcs-realty.jpg" alt="ARCS REALTY コーポレートサイト" class="hero-slide active" data-url="akimotow0810.github.io/arcs-realty" data-label="ARCS REALTY — Corporate / Three.js">
+          <img src="images/work-ai-uranai.jpg" alt="LINE AI占い 星のヒント" class="hero-slide" data-url="akimotow0810.github.io/ai-uranai-lp" data-label="星のヒント — Own AI Service">
+          <img src="images/work-komorebi-sitter.jpg" alt="こもれびシッター LP" class="hero-slide" data-url="akimotow0810.github.io/komorebi-sitter-lp" data-label="こもれびシッター — Landing Page">
+          <img src="images/work-shonen-yakyu-score.jpg" alt="少年野球スコア管理 Webアプリ" class="hero-slide" data-url="shonen-yakyu-score.vercel.app" data-label="少年野球スコア — Fullstack PWA">
+          <div class="mockup-caption">
+            <span id="heroSlideLabel">ARCS REALTY — Corporate / Three.js</span>
+            <div class="hero-slide-dots" aria-label="プレビュー切替">
+              <button type="button" class="slide-dot active" data-slide="0" aria-label="スライド1"></button>
+              <button type="button" class="slide-dot" data-slide="1" aria-label="スライド2"></button>
+              <button type="button" class="slide-dot" data-slide="2" aria-label="スライド3"></button>
+              <button type="button" class="slide-dot" data-slide="3" aria-label="スライド4"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Glass Badges (Parallax) -->
+      <div class="hero-badge badge-1" data-parallax="24">
+        <div class="badge-icon-wrap badge-icon--gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div>
+          <div class="badge-title">ITストラテジスト</div>
+          <div class="badge-sub">IPA 最高位国家資格</div>
+        </div>
+      </div>
+
+      <div class="hero-badge badge-2" data-parallax="-20">
+        <div class="badge-live"></div>
+        <div>
+          <div class="badge-title">フルリモート対応</div>
+          <div class="badge-sub">全国どこでも OK</div>
+        </div>
+      </div>
+
+      <div class="hero-badge badge-3" data-parallax="18">
+        <div class="badge-icon-wrap badge-icon--cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div>
+          <div class="badge-title">Java Gold 保有</div>
+          <div class="badge-sub">Oracle 認定資格</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator" aria-hidden="true">
+      <span>SCROLL TO EXPLORE</span>
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+    </div>
+  </header>
 </section>
 
+<!-- ==================== VELOCITY MARQUEE ==================== -->
 <div class="marquee-section" aria-hidden="true">
-  <div class="marquee-track">
-    <div class="marquee-inner">
-      <span>Java</span><span class="dot">◆</span>
-      <span>HTML / CSS</span><span class="dot">◆</span>
-      <span>JavaScript</span><span class="dot">◆</span>
-      <span>Web制作</span><span class="dot">◆</span>
-      <span>ITコンサルタント</span><span class="dot">◆</span>
-      <span>AWS</span><span class="dot">◆</span>
-      <span>プログラミング指導</span><span class="dot">◆</span>
-      <span>レスポンシブデザイン</span><span class="dot">◆</span>
-      <span>SEO対応</span><span class="dot">◆</span>
-      <span>官公庁サイト改修</span><span class="dot">◆</span>
-      <span>Java</span><span class="dot">◆</span>
-      <span>HTML / CSS</span><span class="dot">◆</span>
-      <span>JavaScript</span><span class="dot">◆</span>
-      <span>Web制作</span><span class="dot">◆</span>
-      <span>ITコンサルタント</span><span class="dot">◆</span>
-      <span>AWS</span><span class="dot">◆</span>
-      <span>プログラミング指導</span><span class="dot">◆</span>
-      <span>レスポンシブデザイン</span><span class="dot">◆</span>
-      <span>SEO対応</span><span class="dot">◆</span>
-      <span>官公庁サイト改修</span><span class="dot">◆</span>
+  <div class="marquee-row marquee-row--forward">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>JAVA DEVELOPMENT</span><span class="m-sep">✦</span>
+        <span class="m-outline">IT STRATEGY</span><span class="m-sep">✦</span>
+        <span>WEB ENGINEERING</span><span class="m-sep">✦</span>
+        <span class="m-outline">NEXT.JS / REACT</span><span class="m-sep">✦</span>
+        <span>AI INTEGRATION</span><span class="m-sep">✦</span>
+        <span class="m-outline">UI / UX DESIGN</span><span class="m-sep">✦</span>
+        <span>AWS / SUPABASE</span><span class="m-sep">✦</span>
+        <span class="m-outline">ACCESSIBILITY</span><span class="m-sep">✦</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>JAVA DEVELOPMENT</span><span class="m-sep">✦</span>
+        <span class="m-outline">IT STRATEGY</span><span class="m-sep">✦</span>
+        <span>WEB ENGINEERING</span><span class="m-sep">✦</span>
+        <span class="m-outline">NEXT.JS / REACT</span><span class="m-sep">✦</span>
+        <span>AI INTEGRATION</span><span class="m-sep">✦</span>
+        <span class="m-outline">UI / UX DESIGN</span><span class="m-sep">✦</span>
+        <span>AWS / SUPABASE</span><span class="m-sep">✦</span>
+        <span class="m-outline">ACCESSIBILITY</span><span class="m-sep">✦</span>
+      </div>
     </div>
   </div>
 </div>
 
-<section id="skills" class="reveal slide-up">
-  <div class="section-heading">
-    <span class="section-num">01</span>
-    <h2 class="section-title">Skills<span class="accent">.</span></h2>
-    <p class="section-subtitle">対応できる技術・サービス</p>
-  </div>
+<!-- ==================== 01. SKILLS & SERVICES ==================== -->
+<section id="skills" class="section-block">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-eyebrow-row">
+        <span class="section-code">01 // CAPABILITIES</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="section-title-wrap">
+        <span class="section-bg-num" aria-hidden="true">01</span>
+        <h2 class="section-title kinetic-fill" data-text="Skills.">Skills<span class="accent-dot">.</span></h2>
+      </div>
+      <p class="section-subtitle">対応できる技術・提供サービス</p>
+    </div>
 
-  <p class="skills-group-label">技術スキル</p>
-  <div class="skills-grid stagger">
-    <div class="skill-card">
-      <div class="skill-icon sk--java"><span>JV</span></div>
-      <div class="skill-info">
-        <div class="skill-name">Java</div>
-        <div class="skill-desc">業務システム・自動化ツール・バックエンド開発</div>
-      </div>
-      <span class="skill-exp-tag">3年+</span>
+    <div class="group-header">
+      <span class="group-dot"></span>
+      <p class="skills-group-label">CORE TECHNICAL STACK / 技術スキル</p>
     </div>
-    <div class="skill-card">
-      <div class="skill-icon sk--html"><span>H5</span></div>
-      <div class="skill-info">
-        <div class="skill-name">HTML / CSS</div>
-        <div class="skill-desc">セマンティックなマークアップ・レスポンシブ対応</div>
-      </div>
-      <span class="skill-exp-tag">5年+</span>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon sk--js"><span>JS</span></div>
-      <div class="skill-info">
-        <div class="skill-name">JavaScript</div>
-        <div class="skill-desc">インタラクティブなUI・フォーム処理・API連携</div>
-      </div>
-      <span class="skill-exp-tag">5年+</span>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon sk--cloud"><span>AWS</span></div>
-      <div class="skill-info">
-        <div class="skill-name">AWS / クラウド</div>
-        <div class="skill-desc">EC2・S3・Route53 など基本サービスの構築・運用</div>
-      </div>
-      <span class="skill-exp-tag">2年+</span>
-    </div>
-  </div>
 
-  <p class="skills-group-label" style="margin-top:44px">提供サービス</p>
-  <div class="services-list stagger">
-    <div class="service-item">
-      <div class="service-item-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-      </div>
-      <div class="service-item-body">
-        <h3 class="service-item-name">Web 制作</h3>
-        <p class="service-item-desc">コーポレートサイト・LP・チームHPなど小〜中規模に対応。デザインから実装・公開まで一貫して担います。</p>
-      </div>
-      <span class="service-item-tag">Design → Dev</span>
-    </div>
-    <div class="service-item">
-      <div class="service-item-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-      </div>
-      <div class="service-item-body">
-        <h3 class="service-item-name">プログラミング指導</h3>
-        <p class="service-item-desc">初心者〜中級者向けの個別レッスン・コードレビュー。Java・HTML/CSS・JS に幅広く対応。</p>
-      </div>
-      <span class="service-item-tag">1on1 Lesson</span>
-    </div>
-    <div class="service-item">
-      <div class="service-item-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-      </div>
-      <div class="service-item-body">
-        <h3 class="service-item-name">官公庁向けサイト改修</h3>
-        <p class="service-item-desc">JIS X 8341 準拠・既存システムとの整合性を保った改修対応。アクセシビリティ向上に実績あり。</p>
-      </div>
-      <span class="service-item-tag">Accessibility</span>
-    </div>
-  </div>
-</section>
+    <div class="skills-grid">
+      <article class="skill-card spotlight-card tilt-card" data-tilt-max="7">
+        <div class="card-glow"></div>
+        <div class="skill-card-top">
+          <div class="skill-icon sk--java"><span>JV</span></div>
+          <span class="skill-exp-tag">3年+</span>
+        </div>
+        <div class="skill-info">
+          <h3 class="skill-name">Java</h3>
+          <p class="skill-desc">業務システム・自動化ツール・Spring Bootによる堅牢なバックエンド開発</p>
+        </div>
+        <div class="skill-meter">
+          <div class="skill-meter-track">
+            <div class="skill-meter-fill" data-level="92"></div>
+          </div>
+          <span class="skill-meter-label">Oracle Gold Certified</span>
+        </div>
+      </article>
 
-<section id="certs" class="reveal slide-left">
-  <div class="section-heading">
-    <span class="section-num">02</span>
-    <h2 class="section-title">Certifications<span class="accent">.</span></h2>
-    <p class="section-subtitle">保有資格・認定</p>
-  </div>
+      <article class="skill-card spotlight-card tilt-card" data-tilt-max="7">
+        <div class="card-glow"></div>
+        <div class="skill-card-top">
+          <div class="skill-icon sk--html"><span>H5</span></div>
+          <span class="skill-exp-tag">5年+</span>
+        </div>
+        <div class="skill-info">
+          <h3 class="skill-name">HTML / CSS</h3>
+          <p class="skill-desc">セマンティックな設計・高度なアニメーション・レスポンシブ＆アクセシビリティ対応</p>
+        </div>
+        <div class="skill-meter">
+          <div class="skill-meter-track">
+            <div class="skill-meter-fill" data-level="96"></div>
+          </div>
+          <span class="skill-meter-label">JIS X 8341 / Modern CSS</span>
+        </div>
+      </article>
 
-  <!-- ITストラテジスト featured card -->
-  <div class="cert-featured stagger">
-    <div class="cert-featured-left">
-      <span class="cert-tier-pill">IPA 最高難易度</span>
-      <div class="cert-featured-badge">IT<br>ST</div>
-    </div>
-    <div class="cert-featured-right">
-      <p class="cert-featured-org">情報処理推進機構（IPA）</p>
-      <h3 class="cert-featured-name">ITストラテジスト</h3>
-      <p class="cert-featured-desc">IT国家資格の最上位区分。経営戦略・ITガバナンス・情報化戦略立案を担うレベルの認定。合格率は約14%。</p>
-    </div>
-    <div class="cert-featured-star" aria-hidden="true">★</div>
-  </div>
+      <article class="skill-card spotlight-card tilt-card" data-tilt-max="7">
+        <div class="card-glow"></div>
+        <div class="skill-card-top">
+          <div class="skill-icon sk--js"><span>JS</span></div>
+          <span class="skill-exp-tag">5年+</span>
+        </div>
+        <div class="skill-info">
+          <h3 class="skill-name">JavaScript / TypeScript</h3>
+          <p class="skill-desc">GSAP・Three.js・Next.jsによるリッチUI、API連携、フルスタックWebアプリ開発</p>
+        </div>
+        <div class="skill-meter">
+          <div class="skill-meter-track">
+            <div class="skill-meter-fill" data-level="94"></div>
+          </div>
+          <span class="skill-meter-label">Vanilla JS / React / Next.js</span>
+        </div>
+      </article>
 
-  <!-- Other certs -->
-  <div class="certs-grid stagger">
-    <div class="cert-card">
-      <div class="cert-badge">AP</div>
-      <div class="cert-info">
-        <div class="cert-tier">IPA 応用</div>
-        <div class="cert-name">応用情報技術者</div>
-        <div class="cert-org">情報処理推進機構</div>
-      </div>
+      <article class="skill-card spotlight-card tilt-card" data-tilt-max="7">
+        <div class="card-glow"></div>
+        <div class="skill-card-top">
+          <div class="skill-icon sk--cloud"><span>AWS</span></div>
+          <span class="skill-exp-tag">2年+</span>
+        </div>
+        <div class="skill-info">
+          <h3 class="skill-name">AWS / クラウド・AI連携</h3>
+          <p class="skill-desc">EC2・S3・Route53、Supabase、Google Cloud、Claude APIを活用したサービス構築</p>
+        </div>
+        <div class="skill-meter">
+          <div class="skill-meter-track">
+            <div class="skill-meter-fill" data-level="85"></div>
+          </div>
+          <span class="skill-meter-label">AWS / GCP / Supabase</span>
+        </div>
+      </article>
     </div>
-    <div class="cert-card">
-      <div class="cert-badge cert-badge--gold">Gold</div>
-      <div class="cert-info">
-        <div class="cert-tier">Oracle 認定</div>
-        <div class="cert-name">Java Programmer, Gold</div>
-        <div class="cert-org">Oracle</div>
-      </div>
+
+    <div class="group-header" style="margin-top: 64px;">
+      <span class="group-dot group-dot--warm"></span>
+      <p class="skills-group-label">SERVICES / 提供サービス</p>
     </div>
-    <div class="cert-card">
-      <div class="cert-badge">Slvr</div>
-      <div class="cert-info">
-        <div class="cert-tier">Oracle 認定</div>
-        <div class="cert-name">Java Programmer, Silver</div>
-        <div class="cert-org">Oracle</div>
+
+    <div class="services-list">
+      <div class="service-item spotlight-card">
+        <div class="card-glow"></div>
+        <div class="service-item-num">01</div>
+        <div class="service-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="service-item-body">
+          <h3 class="service-item-name">Web 制作</h3>
+          <p class="service-item-desc">コーポレートサイト・LP・チームHPなど小〜中規模に対応。デザインからリッチアニメーション実装・公開まで一貫して担います。</p>
+        </div>
+        <span class="service-item-tag">Design → Dev</span>
       </div>
-    </div>
-    <div class="cert-card">
-      <div class="cert-badge cert-badge--aws">AWS</div>
-      <div class="cert-info">
-        <div class="cert-tier">Amazon 認定</div>
-        <div class="cert-name">Cloud Practitioner</div>
-        <div class="cert-org">Amazon Web Services</div>
+
+      <div class="service-item spotlight-card">
+        <div class="card-glow"></div>
+        <div class="service-item-num">02</div>
+        <div class="service-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="service-item-body">
+          <h3 class="service-item-name">プログラミング指導</h3>
+          <p class="service-item-desc">初心者〜中級者向けの個別レッスン・コードレビュー。Java・HTML/CSS・JS に幅広く対応し、実務目線でサポートします。</p>
+        </div>
+        <span class="service-item-tag">1on1 Lesson</span>
       </div>
-    </div>
-    <div class="cert-card">
-      <div class="cert-badge cert-badge--ai">AI</div>
-      <div class="cert-info">
-        <div class="cert-tier">JDLA 認定</div>
-        <div class="cert-name">G検定（ジェネラリスト）</div>
-        <div class="cert-org">日本ディープラーニング協会</div>
+
+      <div class="service-item spotlight-card">
+        <div class="card-glow"></div>
+        <div class="service-item-num">03</div>
+        <div class="service-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="service-item-body">
+          <h3 class="service-item-name">官公庁向けサイト改修</h3>
+          <p class="service-item-desc">JIS X 8341 準拠・既存システムとの整合性を保った改修対応。高い品質基準とアクセシビリティ向上に実績があります。</p>
+        </div>
+        <span class="service-item-tag">Accessibility</span>
       </div>
     </div>
   </div>
 </section>
 
-<section id="works" class="reveal slide-up">
-  <div class="section-heading">
-    <span class="section-num">03</span>
-    <h2 class="section-title">Works<span class="accent">.</span></h2>
-    <p class="section-subtitle">これまでの制作実績</p>
-  </div>
-
-  <!-- 自社サービス サブセクション -->
-  <div class="works-subsection">
-    <div class="subsection-header">
-      <span class="subsection-eyebrow">WORKS - OWN SERVICE</span>
-      <h3 class="subsection-title">自社サービス：企画・開発・運営</h3>
-      <p class="subsection-desc">受託制作ではなく、自ら企画して公開・運営しているサービスです。</p>
+<!-- ==================== 02. CERTIFICATIONS ==================== -->
+<section id="certs" class="section-block">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-eyebrow-row">
+        <span class="section-code">02 // CREDENTIALS</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="section-title-wrap">
+        <span class="section-bg-num" aria-hidden="true">02</span>
+        <h2 class="section-title kinetic-fill" data-text="Certifications.">Certifications<span class="accent-dot">.</span></h2>
+      </div>
+      <p class="section-subtitle">保有資格・認定</p>
     </div>
 
-    <article class="service-feature">
-      <div class="service-feature-visual">
-        <div class="mockup-laptop">
-          <div class="laptop-screen">
-            <img src="images/work-ai-uranai.jpg" alt="『星のヒント』サービスサイトの画面" loading="lazy">
-          </div>
-          <div class="laptop-base"></div>
+    <!-- ITストラテジスト Holographic Featured Card -->
+    <div class="cert-featured holo-card tilt-card" data-tilt-max="6">
+      <div class="holo-sheen" aria-hidden="true"></div>
+      <div class="cert-featured-left">
+        <span class="cert-tier-pill">IPA 最高難易度 / PASS RATE ~14%</span>
+        <div class="cert-featured-badge">
+          <span class="badge-ring"></span>
+          <span>IT<br>ST</span>
+        </div>
+      </div>
+      <div class="cert-featured-right">
+        <p class="cert-featured-org">情報処理推進機構（IPA）国家資格</p>
+        <h3 class="cert-featured-name">ITストラテジスト</h3>
+        <p class="cert-featured-desc">IT国家資格の最上位区分。経営戦略・ITガバナンス・情報化戦略立案を担うレベルの認定。ビジネス課題の抽出からシステム・Web戦略の立案まで、経営視点での提案力が強みです。</p>
+      </div>
+      <div class="cert-featured-star" aria-hidden="true">✦</div>
+    </div>
+
+    <!-- Other 5 Certs -->
+    <div class="certs-grid">
+      <div class="cert-card spotlight-card">
+        <div class="card-glow"></div>
+        <div class="cert-badge">AP</div>
+        <div class="cert-info">
+          <div class="cert-tier">IPA 応用</div>
+          <div class="cert-name">応用情報技術者</div>
+          <div class="cert-org">情報処理推進機構</div>
         </div>
       </div>
 
-      <div class="service-feature-body">
-        <div class="service-badges">
-          <span class="service-badge service-badge--live"><span class="live-dot" aria-hidden="true"></span>運営中</span>
-          <span class="service-badge">LINE公式アカウント</span>
-          <span class="service-badge">月額サブスク</span>
-        </div>
-
-        <h4 class="service-feature-title">LINE AI占い『星のヒント』</h4>
-        <p class="service-feature-lead">LINEで話しかけるだけで、AI占い師「澪（みお）」が鑑定する占いサービスです。企画からデザイン、LINEボット・決済・サーバーの構築、公開後の運用まで、一人で手がけています。</p>
-
-        <ul class="service-points">
-          <li><strong>7種類の占術</strong><span>タロット・西洋占星術・四柱推命・数秘術など</span></li>
-          <li><strong>4つの料金プラン</strong><span>無料〜月額¥4,980。Stripeで月額課金・解約まで自動化</span></li>
-          <li><strong>LINE内マイページ</strong><span>LIFFで鑑定履歴や運勢の推移を確認</span></li>
-          <li><strong>相談内容の安全配慮</strong><span>深刻な相談を検知し、専門の相談窓口を案内</span></li>
-        </ul>
-
-        <p class="service-role"><span>担当範囲</span>企画 / UI・LPデザイン / バックエンド開発 / 決済連携 / インフラ構築・運用</p>
-
-        <div class="service-actions">
-          <a href="https://lin.ee/OBc87Mb" target="_blank" rel="noopener" class="btn-service-primary">LINEで試してみる（友だち追加）</a>
-          <a href="https://akimotow0810.github.io/ai-uranai-lp/" target="_blank" rel="noopener" class="btn-service-secondary">サービスサイトを見る</a>
-          <button class="btn-service-secondary" data-modal="modal-ai-uranai">▼ 開発の詳細</button>
+      <div class="cert-card spotlight-card">
+        <div class="card-glow"></div>
+        <div class="cert-badge cert-badge--gold">Gold</div>
+        <div class="cert-info">
+          <div class="cert-tier">Oracle 認定</div>
+          <div class="cert-name">Java Programmer, Gold</div>
+          <div class="cert-org">Oracle</div>
         </div>
       </div>
-    </article>
-  </div>
 
-  <!-- LP実績サブセクション -->
-  <div class="works-subsection">
-    <div class="subsection-header">
-      <span class="subsection-eyebrow">WORKS - LANDING PAGE</span>
-      <h3 class="subsection-title">制作事例：LP実績</h3>
-      <p class="subsection-desc">ランディングページの制作事例をご紹介します。</p>
-    </div>
-    
-    <div class="works-grid">
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-komorebi-sitter.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-komorebi-sitter-sp.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
+      <div class="cert-card spotlight-card">
+        <div class="card-glow"></div>
+        <div class="cert-badge">Slvr</div>
+        <div class="cert-info">
+          <div class="cert-tier">Oracle 認定</div>
+          <div class="cert-name">Java Programmer, Silver</div>
+          <div class="cert-org">Oracle</div>
         </div>
-        <div class="work-body">
-          <span class="work-tag-new">キッズ＆ベビーシッター LP</span>
-          <h4 class="work-title-new">保育資格者100%「あそび育」シッター 初回2時間トライアルLP制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/komorebi-sitter-lp/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-komorebi-sitter">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
+      </div>
 
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-days-optical.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-days-optical-sp.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
+      <div class="cert-card spotlight-card">
+        <div class="card-glow"></div>
+        <div class="cert-badge cert-badge--aws">AWS</div>
+        <div class="cert-info">
+          <div class="cert-tier">Amazon 認定</div>
+          <div class="cert-name">Cloud Practitioner</div>
+          <div class="cert-org">Amazon Web Services</div>
         </div>
-        <div class="work-body">
-          <span class="work-tag-new">メガネ・アイウェア LP</span>
-          <h4 class="work-title-new">レンズ込みメガネセット 販促LP制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/days-optical-lp/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-days-optical">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
+      </div>
 
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-lumiere-dental.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-lumiere-dental.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
+      <div class="cert-card spotlight-card">
+        <div class="card-glow"></div>
+        <div class="cert-badge cert-badge--ai">AI</div>
+        <div class="cert-info">
+          <div class="cert-tier">JDLA 認定</div>
+          <div class="cert-name">G検定（ジェネラリスト）</div>
+          <div class="cert-org">日本ディープラーニング協会</div>
         </div>
-        <div class="work-body">
-          <span class="work-tag-new">審美歯科・医療 LP</span>
-          <h4 class="work-title-new">審美歯科・医療ホワイトニング＆矯正 LP制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/lumiere-dental-lp/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-lumiere-dental">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-iwasaki-lp.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-iwasaki-lp.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">ランディングページ</span>
-          <h4 class="work-title-new">内装仕上げ工事会社 LP制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/iwasaki-lp/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-iwasaki">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-eclat-clinic.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-eclat-clinic.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">美容クリニック LP</span>
-          <h4 class="work-title-new">美容クリニック LP制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/face-comparison-gallery/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-eclat-clinic">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-rise-academy.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-rise-academy.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">スクール LP</span>
-          <h4 class="work-title-new">プログラミングスクール LP制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/rise-academy/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-rise">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <!-- HP実績サブセクション -->
-  <div class="works-subsection">
-    <div class="subsection-header">
-      <span class="subsection-eyebrow">WORKS - WEBSITE</span>
-      <h3 class="subsection-title">制作事例：HP実績</h3>
-      <p class="subsection-desc">ホームページ・コーポレートサイトの実績の一部をご紹介します。</p>
-    </div>
-    
-    <div class="works-grid">
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-arcs-realty.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-arcs-realty-sp.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">不動産ディベロッパー コーポレートサイト</span>
-          <h4 class="work-title-new">収益型マンション総合ディベロッパー コーポレートサイト制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/arcs-realty/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-arcs-realty">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="https://storage.googleapis.com/studio-design-asset-files/projects/7kad3Rbzq3/s-5200x2925_v-frms_webp_e30ff65c-43ce-48e1-8f8a-70b7c3743ccb_middle.webp" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="https://storage.googleapis.com/studio-design-asset-files/projects/7kad3Rbzq3/s-5200x2925_v-frms_webp_e30ff65c-43ce-48e1-8f8a-70b7c3743ccb_middle.webp" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">コーポレートサイト</span>
-          <h4 class="work-title-new">求人広告代理店 コーポレートサイト制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/lia-website/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-lia">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-arch-creative.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-arch-creative.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">クリエイティブサイト</span>
-          <h4 class="work-title-new">クリエイティブ会社 コーポレートサイト制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/arch-creative/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-arch">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-hara-dodgers.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-hara-dodgers.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">スポーツチーム公式サイト</span>
-          <h4 class="work-title-new">少年野球チーム 公式サイト制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/hara-dodgers/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-hara">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-stitch.png" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-stitch.png" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">コンセプトサイト / 採用LP</span>
-          <h4 class="work-title-new">建築設計事務所 コーポレート・採用サイト制作</h4>
-          <div class="work-actions">
-            <a href="https://akimotow0810.github.io/stitch-architectural-portfolio-concept-site/" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-stitch">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <!-- Webアプリ開発サブセクション -->
-  <div class="works-subsection">
-    <div class="subsection-header">
-      <span class="subsection-eyebrow">WORKS - WEB APP</span>
-      <h3 class="subsection-title">制作事例：Webアプリ開発</h3>
-      <p class="subsection-desc">業務システム・ECプラットフォーム・スポーツ記録アプリなどのWebアプリ制作事例です。</p>
-    </div>
-    
-    <div class="works-grid">
-      <article class="work-card">
-        <div class="work-mockup-wrapper">
-          <div class="mockup-laptop">
-            <div class="laptop-screen">
-              <img src="images/work-shonen-yakyu-score.jpg" alt="PC表示" loading="lazy">
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mockup-phone">
-            <div class="phone-screen">
-              <img src="images/work-shonen-yakyu-score-sp.jpg" alt="スマホ表示" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">Webアプリ / PWA・フルスタック</span>
-          <h4 class="work-title-new">少年野球スコア管理 Webアプリ</h4>
-          <div class="work-actions">
-            <a href="https://shonen-yakyu-score.vercel.app" target="_blank" rel="noopener" class="btn-site">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-shonen-yakyu-score">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card work-card--ec">
-        <div class="work-mockup-wrapper work-mockup-wrapper--ec">
-          <div class="mockup-phone-ec font-view">
-            <div class="phone-screen phone-screen--gradient">
-              <div class="ec-logo">Madam's<br>Market</div>
-              <div class="ec-bag-icon">🛍️</div>
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">ECフリマプラットフォーム</span>
-          <h4 class="work-title-new">マダムズ・マーケット</h4>
-          <div class="work-actions">
-            <a href="https://madamis-market.vercel.app/" target="_blank" rel="noopener" class="btn-site ec-accent-btn">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-madamis">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-card work-card--ec">
-        <div class="work-mockup-wrapper work-mockup-wrapper--ec">
-          <div class="mockup-phone-ec">
-            <div class="phone-screen phone-screen--gradient2">
-              <div class="ec-logo">RECRUIT<br>SYS</div>
-              <div class="ec-bag-icon">💼</div>
-            </div>
-          </div>
-        </div>
-        <div class="work-body">
-          <span class="work-tag-new">Webアプリ / フルスタック</span>
-          <h4 class="work-title-new">採用管理システム開発</h4>
-          <div class="work-actions">
-            <a href="https://recruitment-app-self.vercel.app/login" target="_blank" rel="noopener" class="btn-site ec-accent-btn">実際のページはこちら</a>
-            <button class="btn-detail" data-modal="modal-recruitment">▼ 制作意図はこちら</button>
-          </div>
-        </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- モーダルウィンドウのHTML群 -->
+<!-- ==================== 03. WORKS ==================== -->
+<section id="works" class="section-block">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-eyebrow-row">
+        <span class="section-code">03 // SELECTED PORTFOLIO</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="section-title-wrap">
+        <span class="section-bg-num" aria-hidden="true">03</span>
+        <h2 class="section-title kinetic-fill" data-text="Works.">Works<span class="accent-dot">.</span></h2>
+      </div>
+      <p class="section-subtitle">自社サービスからLP・コーポレートサイト・Webアプリまで、これまでの制作実績</p>
+    </div>
+
+    <!-- 自社サービス フィーチャー -->
+    <div class="works-subsection own-service-block">
+      <div class="subsection-header">
+        <span class="subsection-eyebrow">OWN SERVICE — LIVE OPERATION</span>
+        <h3 class="subsection-title">自社サービス：企画・開発・運営</h3>
+        <p class="subsection-desc">受託制作ではなく、自ら企画して公開・運営しているオリジナルプロダクトです。</p>
+      </div>
+
+      <article class="service-feature spotlight-card">
+        <div class="card-glow"></div>
+        <div class="service-feature-visual">
+          <div class="starfield-mini" aria-hidden="true"></div>
+          <div class="mockup-laptop tilt-card" data-tilt-max="8">
+            <div class="laptop-screen curtain-reveal">
+              <img src="images/work-ai-uranai.jpg" alt="『星のヒント』サービスサイトの画面" loading="lazy">
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+        </div>
+
+        <div class="service-feature-body">
+          <div class="service-badges">
+            <span class="service-badge service-badge--live"><span class="live-dot" aria-hidden="true"></span>運営中</span>
+            <span class="service-badge">LINE公式アカウント</span>
+            <span class="service-badge">月額サブスク</span>
+          </div>
+
+          <h4 class="service-feature-title">LINE AI占い『星のヒント』</h4>
+          <p class="service-feature-lead">LINEで話しかけるだけで、AI占い師「澪（みお）」が鑑定する占いサービスです。企画からデザイン、LINEボット・決済・サーバーの構築、公開後の運用まで、一人で手がけています。</p>
+
+          <ul class="service-points">
+            <li><span class="sp-head">7種類の占術</span><span class="sp-sub">タロット・西洋占星術・四柱推命・数秘術など</span></li>
+            <li><span class="sp-head">4つの料金プラン</span><span class="sp-sub">無料〜月額¥4,980。Stripeで月額課金・解約まで自動化</span></li>
+            <li><span class="sp-head">LINE内マイページ</span><span class="sp-sub">LIFFで鑑定履歴や運勢の推移を確認</span></li>
+            <li><span class="sp-head">相談内容の安全配慮</span><span class="sp-sub">深刻な相談を検知し、専門の相談窓口を案内</span></li>
+          </ul>
+
+          <p class="service-role"><span>担当範囲</span>企画 / UI・LPデザイン / バックエンド開発 / 決済連携 / インフラ構築・運用</p>
+
+          <div class="service-actions">
+            <a href="https://lin.ee/OBc87Mb" target="_blank" rel="noopener" class="btn-service-primary magnetic" data-strength="0.2" data-cursor="LINE">
+              LINEで試してみる（友だち追加）
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://akimotow0810.github.io/ai-uranai-lp/" target="_blank" rel="noopener" class="btn-service-secondary" data-cursor="VISIT">サービスサイトを見る</a>
+            <button type="button" class="btn-service-secondary" data-modal="modal-ai-uranai" data-cursor="DETAIL">開発の詳細を見る</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- インタラクティブ・カテゴリフィルターバー -->
+    <div class="works-filter-wrap">
+      <div class="works-filter-head">
+        <div>
+          <span class="subsection-eyebrow">CLIENT &amp; CONCEPT ARCHIVE</span>
+          <h3 class="subsection-title">制作事例一覧</h3>
+        </div>
+        <div class="works-tabs" role="tablist" aria-label="制作実績カテゴリ絞り込み">
+          <div class="tab-pill" id="worksTabPill" aria-hidden="true"></div>
+          <button type="button" class="works-tab active" data-filter="all" role="tab" aria-selected="true">ALL <span class="tab-count">14</span></button>
+          <button type="button" class="works-tab" data-filter="lp" role="tab" aria-selected="false">LP制作 <span class="tab-count">6</span></button>
+          <button type="button" class="works-tab" data-filter="hp" role="tab" aria-selected="false">HP・コーポレート <span class="tab-count">5</span></button>
+          <button type="button" class="works-tab" data-filter="app" role="tab" aria-selected="false">Webアプリ <span class="tab-count">3</span></button>
+        </div>
+      </div>
+
+      <!-- 統合レスポンシブグリッド（全14件） -->
+      <div class="works-grid" id="worksGrid">
+
+        <!-- LP 1: こもれびシッター -->
+        <article class="work-card spotlight-card tilt-card" data-category="lp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill">LP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-komorebi-sitter.jpg" alt="こもれびシッター PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-komorebi-sitter-sp.jpg" alt="こもれびシッター スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">キッズ＆ベビーシッター LP</span>
+            <h4 class="work-title-new">保育資格者100%「あそび育」シッター 初回2時間トライアルLP制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/komorebi-sitter-lp/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-komorebi-sitter" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- LP 2: DAYS OPTICAL -->
+        <article class="work-card spotlight-card tilt-card" data-category="lp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill">LP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-days-optical.jpg" alt="DAYS OPTICAL PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-days-optical-sp.jpg" alt="DAYS OPTICAL スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">メガネ・アイウェア LP</span>
+            <h4 class="work-title-new">レンズ込みメガネセット 販促LP制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/days-optical-lp/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-days-optical" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- HP 1: ARCS REALTY -->
+        <article class="work-card spotlight-card tilt-card" data-category="hp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill work-cat-pill--hp">HP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-arcs-realty.jpg" alt="ARCS REALTY PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-arcs-realty-sp.jpg" alt="ARCS REALTY スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">不動産ディベロッパー コーポレートサイト</span>
+            <h4 class="work-title-new">収益型マンション総合ディベロッパー コーポレートサイト制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/arcs-realty/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-arcs-realty" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- APP 1: 少年野球スコア管理 Webアプリ -->
+        <article class="work-card spotlight-card tilt-card" data-category="app" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill work-cat-pill--app">WEB APP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-shonen-yakyu-score.jpg" alt="少年野球スコア管理 PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-shonen-yakyu-score-sp.jpg" alt="少年野球スコア管理 スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">Webアプリ / PWA・フルスタック</span>
+            <h4 class="work-title-new">少年野球スコア管理 Webアプリ</h4>
+            <div class="work-actions">
+              <a href="https://shonen-yakyu-score.vercel.app" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-shonen-yakyu-score" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- LP 3: LUMIÈRE DENTAL -->
+        <article class="work-card spotlight-card tilt-card" data-category="lp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill">LP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-lumiere-dental.jpg" alt="審美歯科LP PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-lumiere-dental.jpg" alt="審美歯科LP スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">審美歯科・医療 LP</span>
+            <h4 class="work-title-new">審美歯科・医療ホワイトニング＆矯正 LP制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/lumiere-dental-lp/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-lumiere-dental" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- LP 4: 内装仕上げ工事会社 -->
+        <article class="work-card spotlight-card tilt-card" data-category="lp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill">LP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-iwasaki-lp.jpg" alt="内装仕上げ工事会社LP PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-iwasaki-lp.jpg" alt="内装仕上げ工事会社LP スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">ランディングページ</span>
+            <h4 class="work-title-new">内装仕上げ工事会社 LP制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/iwasaki-lp/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-iwasaki" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- LP 5: 美容クリニック -->
+        <article class="work-card spotlight-card tilt-card" data-category="lp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill">LP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-eclat-clinic.jpg" alt="美容クリニックLP PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-eclat-clinic.jpg" alt="美容クリニックLP スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">美容クリニック LP</span>
+            <h4 class="work-title-new">美容クリニック LP制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/face-comparison-gallery/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-eclat-clinic" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- LP 6: プログラミングスクール -->
+        <article class="work-card spotlight-card tilt-card" data-category="lp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill">LP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-rise-academy.jpg" alt="プログラミングスクールLP PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-rise-academy.jpg" alt="プログラミングスクールLP スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">スクール LP</span>
+            <h4 class="work-title-new">プログラミングスクール LP制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/rise-academy/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-rise" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- HP 2: 株式会社LiA -->
+        <article class="work-card spotlight-card tilt-card" data-category="hp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill work-cat-pill--hp">HP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="https://storage.googleapis.com/studio-design-asset-files/projects/7kad3Rbzq3/s-5200x2925_v-frms_webp_e30ff65c-43ce-48e1-8f8a-70b7c3743ccb_middle.webp" alt="求人広告代理店サイト PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="https://storage.googleapis.com/studio-design-asset-files/projects/7kad3Rbzq3/s-5200x2925_v-frms_webp_e30ff65c-43ce-48e1-8f8a-70b7c3743ccb_middle.webp" alt="求人広告代理店サイト スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">コーポレートサイト</span>
+            <h4 class="work-title-new">求人広告代理店 コーポレートサイト制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/lia-website/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-lia" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- HP 3: ARCH Creative Studio -->
+        <article class="work-card spotlight-card tilt-card" data-category="hp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill work-cat-pill--hp">HP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-arch-creative.jpg" alt="ARCH Creative Studio PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-arch-creative.jpg" alt="ARCH Creative Studio スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">クリエイティブサイト</span>
+            <h4 class="work-title-new">クリエイティブ会社 コーポレートサイト制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/arch-creative/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-arch" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- HP 4: 原ドジャース -->
+        <article class="work-card spotlight-card tilt-card" data-category="hp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill work-cat-pill--hp">HP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-hara-dodgers.jpg" alt="少年野球チームサイト PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-hara-dodgers.jpg" alt="少年野球チームサイト スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">スポーツチーム公式サイト</span>
+            <h4 class="work-title-new">少年野球チーム 公式サイト制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/hara-dodgers/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-hara" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- HP 5: 建築設計事務所 -->
+        <article class="work-card spotlight-card tilt-card" data-category="hp" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper">
+            <span class="work-cat-pill work-cat-pill--hp">HP</span>
+            <div class="mockup-laptop">
+              <div class="laptop-screen curtain-reveal">
+                <img src="images/work-stitch.png" alt="建築設計事務所サイト PC表示" loading="lazy">
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="mockup-phone">
+              <div class="phone-screen">
+                <img src="images/work-stitch.png" alt="建築設計事務所サイト スマホ表示" loading="lazy">
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">コンセプトサイト / 採用LP</span>
+            <h4 class="work-title-new">建築設計事務所 コーポレート・採用サイト制作</h4>
+            <div class="work-actions">
+              <a href="https://akimotow0810.github.io/stitch-architectural-portfolio-concept-site/" target="_blank" rel="noopener" class="btn-site" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-stitch" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- APP 2: マダムズ・マーケット -->
+        <article class="work-card work-card--ec spotlight-card tilt-card" data-category="app" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper work-mockup-wrapper--ec">
+            <span class="work-cat-pill work-cat-pill--app">WEB APP</span>
+            <div class="mockup-phone-ec">
+              <div class="phone-screen phone-screen--gradient">
+                <div class="ec-logo">Madam's<br>Market</div>
+                <div class="ec-sub-badge">EC PLATFORM</div>
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">ECフリマプラットフォーム</span>
+            <h4 class="work-title-new">マダムズ・マーケット</h4>
+            <div class="work-actions">
+              <a href="https://madamis-market.vercel.app/" target="_blank" rel="noopener" class="btn-site ec-accent-btn" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-madamis" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- APP 3: 採用管理システム開発 -->
+        <article class="work-card work-card--ec spotlight-card tilt-card" data-category="app" data-tilt-max="6" data-cursor="VIEW">
+          <div class="card-glow"></div>
+          <div class="work-mockup-wrapper work-mockup-wrapper--ec">
+            <span class="work-cat-pill work-cat-pill--app">WEB APP</span>
+            <div class="mockup-phone-ec">
+              <div class="phone-screen phone-screen--gradient2">
+                <div class="ec-logo">RECRUIT<br>SYS</div>
+                <div class="ec-sub-badge">ATS / NOTION API</div>
+              </div>
+            </div>
+          </div>
+          <div class="work-body">
+            <span class="work-tag-new">Webアプリ / フルスタック</span>
+            <h4 class="work-title-new">採用管理システム開発</h4>
+            <div class="work-actions">
+              <a href="https://recruitment-app-self.vercel.app/login" target="_blank" rel="noopener" class="btn-site ec-accent-btn" data-cursor="OPEN">実際のページを見る</a>
+              <button type="button" class="btn-detail" data-modal="modal-recruitment" data-cursor="DETAIL">制作意図</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WORKS MODALS (全15件完全収録) ==================== -->
 <div class="works-modals">
-  <div class="works-modal" id="modal-komorebi-sitter" role="dialog" aria-modal="true" aria-labelledby="modal-komorebi-sitter-title">
-    <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
-      <h3 id="modal-komorebi-sitter-title">保育資格者100%「あそび育」シッター 初回2時間トライアルLP制作</h3>
-      <p class="modal-subtitle">こもれびシッター（KOMOREBI SITTER）オリジナル企画サンプルLP</p>
-      <div class="modal-body">
-        <p>保育士・幼稚園教諭などの有資格者100%による体験型ホームシッター『こもれびシッター』の、初回限定2時間トライアル（5,500円・税込／交通費・保険料込み）を訴求する完全オリジナルLPです。温かみのあるブラウンとパステル配色・波線境界で親しみやすさと安心感を表現しつつ、「預ける時間を子どもの成長体験へ」という独自の価値提案を一貫して設計しました。</p>
-        <h4>主な実装・工夫</h4>
-        <ul>
-          <li>生後6ヶ月〜小学3年生まで対応する4区分（0〜1歳／2〜3歳／4〜6歳／小学生）の「2時間過ごし方タイムライン」タブ切り替えUI</li>
-          <li>スマホ画面風のリアルタイム写真付き「デジタル成長日誌」モックアップおよび拡大サンプルモーダル</li>
-          <li>時間・ご兄弟追加・こども家庭庁ベビーシッター割引券（2,200円引）を交通費込みでリアルタイム試算し、仮予約フォームへ引き継げる料金シミュレーター</li>
-          <li>採用率8%の選考プロセス図解、6テーマの「あそび育」メニュー、個人マッチング型との安心比較表、FAQアコーディオン、PC/スマホ追従CTAを実装</li>
-        </ul>
-        <h4>使用技術・ツール</h4>
-        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / レスポンシブ対応 / GitHub Pages</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="works-modal" id="modal-days-optical" role="dialog" aria-modal="true" aria-labelledby="modal-days-optical-title">
-    <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
-      <h3 id="modal-days-optical-title">レンズ込みメガネセット 販促LP制作</h3>
-      <p class="modal-subtitle">DAYS OPTICAL サンプルLP</p>
-      <div class="modal-body">
-        <p>「度付き薄型レンズ込みで4,980円〜」のメガネセットを訴求する、アイウェアブランド向けの販促LPです。「メガネを服のように、その日の気分で着替える」をコンセプトに、方眼紙の背景・斜めのカラーブロック・手書き風の英字ラベルで、手に取りやすいカジュアルな世界観を作りました。低価格でも不安なく買えるよう、スタイル提案から料金・保証・購入の流れまでを順に伝える構成にしています。</p>
-        <h4>主な実装・工夫</h4>
-        <ul>
-          <li>4スタイルのモデル写真を斜めのパネルで並べたFVと、ナチュラル・スマート・クラシック・モードのシーン別コーデ提案</li>
-          <li>3問の回答から合うフレームを判定し、該当シーンへ案内する「30秒フレーム診断」</li>
-          <li>スクロールに合わせて伸びる、3つの安心保証の期間タイムラインバー</li>
-          <li>3プライスの料金表、FAQアコーディオン、スマホ用の下部固定CTA（店舗検索・診断）</li>
-          <li>写真はすべて画像生成AI（FLUX.1）で作成</li>
-        </ul>
-        <h4>使用技術・ツール</h4>
-        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / FLUX.1（画像生成） / レスポンシブ対応 / GitHub Pages</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="works-modal" id="modal-lumiere-dental" role="dialog" aria-modal="true" aria-labelledby="modal-lumiere-dental-title">
-    <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
-      <h3 id="modal-lumiere-dental-title">審美歯科・医療ホワイトニング＆矯正 LP制作</h3>
-      <p class="modal-subtitle">LUMIÈRE DENTAL &amp; WHITENING OFFICE サンプルLP</p>
-      <div class="modal-body">
-        <p>医療ホワイトニングおよび目立たないマウスピース矯正を訴求する、審美歯科クリニック向けの本格縦長ランディングページです。医療機関の信頼感と美容サロンの上品さを両立する配色・タイポグラフィで設計し、無料カウンセリング予約（CV）までの導線を丁寧に構築しました。</p>
-        <h4>主な実装・工夫</h4>
-        <ul>
-          <li>FVから悩み共感・5つの特徴・セルフサロンとの比較表・3種の施術解説・矯正案内・料金表・施術の流れ・院長紹介・Q&amp;A・予約フォームまでを網羅した本格LP構成</li>
-          <li>ドラッグ・スライド対応の症例Before / After比較スライダーおよび3症例のタブ切り替え（期間・費用・リスク注記付き）</li>
-          <li>選択メニューの合計金額と60回分割月額をリアルタイム算出し、予約フォームへ引き継げる料金シミュレーター</li>
-          <li>カテゴリ絞り込み対応Q&amp;Aアコーディオン、院内ギャラリーLightbox、PC縦型フローティングタブおよびスマホ下部固定CTAバー</li>
-        </ul>
-        <h4>使用技術・ツール</h4>
-        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / レスポンシブ対応 / GitHub Pages</p>
-      </div>
-    </div>
-  </div>
-
   <div class="works-modal" id="modal-ai-uranai" role="dialog" aria-modal="true" aria-labelledby="modal-ai-uranai-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">OWN SERVICE // FULLSTACK AI</span>
       <h3 id="modal-ai-uranai-title">LINE AI占い『星のヒント』</h3>
       <p class="modal-subtitle">自社サービス｜企画・開発・運営</p>
       <div class="modal-body">
@@ -798,9 +976,74 @@
     </div>
   </div>
 
+  <div class="works-modal" id="modal-komorebi-sitter" role="dialog" aria-modal="true" aria-labelledby="modal-komorebi-sitter-title">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">LANDING PAGE</span>
+      <h3 id="modal-komorebi-sitter-title">保育資格者100%「あそび育」シッター 初回2時間トライアルLP制作</h3>
+      <p class="modal-subtitle">こもれびシッター（KOMOREBI SITTER）オリジナル企画サンプルLP</p>
+      <div class="modal-body">
+        <p>保育士・幼稚園教諭などの有資格者100%による体験型ホームシッター『こもれびシッター』の、初回限定2時間トライアル（5,500円・税込／交通費・保険料込み）を訴求する完全オリジナルLPです。温かみのあるブラウンとパステル配色・波線境界で親しみやすさと安心感を表現しつつ、「預ける時間を子どもの成長体験へ」という独自の価値提案を一貫して設計しました。</p>
+        <h4>主な実装・工夫</h4>
+        <ul>
+          <li>生後6ヶ月〜小学3年生まで対応する4区分（0〜1歳／2〜3歳／4〜6歳／小学生）の「2時間過ごし方タイムライン」タブ切り替えUI</li>
+          <li>スマホ画面風のリアルタイム写真付き「デジタル成長日誌」モックアップおよび拡大サンプルモーダル</li>
+          <li>時間・ご兄弟追加・こども家庭庁ベビーシッター割引券（2,200円引）を交通費込みでリアルタイム試算し、仮予約フォームへ引き継げる料金シミュレーター</li>
+          <li>採用率8%の選考プロセス図解、6テーマの「あそび育」メニュー、個人マッチング型との安心比較表、FAQアコーディオン、PC/スマホ追従CTAを実装</li>
+        </ul>
+        <h4>使用技術・ツール</h4>
+        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / レスポンシブ対応 / GitHub Pages</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="works-modal" id="modal-days-optical" role="dialog" aria-modal="true" aria-labelledby="modal-days-optical-title">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">LANDING PAGE</span>
+      <h3 id="modal-days-optical-title">レンズ込みメガネセット 販促LP制作</h3>
+      <p class="modal-subtitle">DAYS OPTICAL サンプルLP</p>
+      <div class="modal-body">
+        <p>「度付き薄型レンズ込みで4,980円〜」のメガネセットを訴求する、アイウェアブランド向けの販促LPです。「メガネを服のように、その日の気分で着替える」をコンセプトに、方眼紙の背景・斜めのカラーブロック・手書き風の英字ラベルで、手に取りやすいカジュアルな世界観を作りました。低価格でも不安なく買えるよう、スタイル提案から料金・保証・購入の流れまでを順に伝える構成にしています。</p>
+        <h4>主な実装・工夫</h4>
+        <ul>
+          <li>4スタイルのモデル写真を斜めのパネルで並べたFVと、ナチュラル・スマート・クラシック・モードのシーン別コーデ提案</li>
+          <li>3問の回答から合うフレームを判定し、該当シーンへ案内する「30秒フレーム診断」</li>
+          <li>スクロールに合わせて伸びる、3つの安心保証の期間タイムラインバー</li>
+          <li>3プライスの料金表、FAQアコーディオン、スマホ用の下部固定CTA（店舗検索・診断）</li>
+          <li>写真はすべて画像生成AI（FLUX.1）で作成</li>
+        </ul>
+        <h4>使用技術・ツール</h4>
+        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / FLUX.1（画像生成） / レスポンシブ対応 / GitHub Pages</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="works-modal" id="modal-lumiere-dental" role="dialog" aria-modal="true" aria-labelledby="modal-lumiere-dental-title">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">LANDING PAGE</span>
+      <h3 id="modal-lumiere-dental-title">審美歯科・医療ホワイトニング＆矯正 LP制作</h3>
+      <p class="modal-subtitle">LUMIÈRE DENTAL &amp; WHITENING OFFICE サンプルLP</p>
+      <div class="modal-body">
+        <p>医療ホワイトニングおよび目立たないマウスピース矯正を訴求する、審美歯科クリニック向けの本格縦長ランディングページです。医療機関の信頼感と美容サロンの上品さを両立する配色・タイポグラフィで設計し、無料カウンセリング予約（CV）までの導線を丁寧に構築しました。</p>
+        <h4>主な実装・工夫</h4>
+        <ul>
+          <li>FVから悩み共感・5つの特徴・セルフサロンとの比較表・3種の施術解説・矯正案内・料金表・施術の流れ・院長紹介・Q&amp;A・予約フォームまでを網羅した本格LP構成</li>
+          <li>ドラッグ・スライド対応の症例Before / After比較スライダーおよび3症例のタブ切り替え（期間・費用・リスク注記付き）</li>
+          <li>選択メニューの合計金額と60回分割月額をリアルタイム算出し、予約フォームへ引き継げる料金シミュレーター</li>
+          <li>カテゴリ絞り込み対応Q&amp;Aアコーディオン、院内ギャラリーLightbox、PC縦型フローティングタブおよびスマホ下部固定CTAバー</li>
+        </ul>
+        <h4>使用技術・ツール</h4>
+        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / レスポンシブ対応 / GitHub Pages</p>
+      </div>
+    </div>
+  </div>
+
   <div class="works-modal" id="modal-iwasaki" role="dialog" aria-modal="true" aria-labelledby="modal-iwasaki-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">LANDING PAGE</span>
       <h3 id="modal-iwasaki-title">内装仕上げ工事会社 LP制作</h3>
       <p class="modal-subtitle">株式会社岩崎内装 LP</p>
       <div class="modal-body">
@@ -809,7 +1052,7 @@
         <ul>
           <li>自動計算料金シミュレーター（JavaScript）</li>
           <li>タブ切り替え式の施工事例ギャラリー</li>
-          <li>アコーディオン形式 of 採用Q&A</li>
+          <li>アコーディオン形式の採用Q&amp;A</li>
           <li>Google Maps API 埋め込み</li>
         </ul>
         <h4>使用技術・ツール</h4>
@@ -820,7 +1063,8 @@
 
   <div class="works-modal" id="modal-eclat-clinic" role="dialog" aria-modal="true" aria-labelledby="modal-eclat-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">LANDING PAGE</span>
       <h3 id="modal-eclat-title">美容クリニック LP制作</h3>
       <p class="modal-subtitle">Éclat Clinic 美容クリニックLP</p>
       <div class="modal-body">
@@ -840,7 +1084,8 @@
 
   <div class="works-modal" id="modal-rise" role="dialog" aria-modal="true" aria-labelledby="modal-rise-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">LANDING PAGE</span>
       <h3 id="modal-rise-title">プログラミングスクール LP制作</h3>
       <p class="modal-subtitle">RISE ACADEMY プログラミングスクールLP</p>
       <div class="modal-body">
@@ -860,7 +1105,8 @@
 
   <div class="works-modal" id="modal-arcs-realty" role="dialog" aria-modal="true" aria-labelledby="modal-arcs-realty-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">CORPORATE WEBSITE</span>
       <h3 id="modal-arcs-realty-title">収益型マンション総合ディベロッパー コーポレートサイト制作</h3>
       <p class="modal-subtitle">株式会社アークス・リアルティ（ARCS REALTY Inc.）架空コーポレートサイト</p>
       <div class="modal-body">
@@ -880,7 +1126,8 @@
 
   <div class="works-modal" id="modal-lia" role="dialog" aria-modal="true" aria-labelledby="modal-lia-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">CORPORATE WEBSITE</span>
       <h3 id="modal-lia-title">求人広告代理店 コーポレートサイト制作</h3>
       <p class="modal-subtitle">株式会社LiA コーポレートサイト</p>
       <div class="modal-body">
@@ -900,7 +1147,8 @@
 
   <div class="works-modal" id="modal-arch" role="dialog" aria-modal="true" aria-labelledby="modal-arch-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">CORPORATE WEBSITE</span>
       <h3 id="modal-arch-title">クリエイティブ会社 コーポレートサイト制作</h3>
       <p class="modal-subtitle">ARCH Creative Studio</p>
       <div class="modal-body">
@@ -920,7 +1168,8 @@
 
   <div class="works-modal" id="modal-hara" role="dialog" aria-modal="true" aria-labelledby="modal-hara-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">OFFICIAL WEBSITE</span>
       <h3 id="modal-hara-title">少年野球チーム 公式サイト制作</h3>
       <p class="modal-subtitle">原ドジャース 公式サイト</p>
       <div class="modal-body">
@@ -937,9 +1186,31 @@
     </div>
   </div>
 
+  <div class="works-modal" id="modal-stitch" role="dialog" aria-modal="true" aria-labelledby="modal-stitch-title">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">CONCEPT WEBSITE</span>
+      <h3 id="modal-stitch-title">建築設計事務所 コーポレート・採用サイト制作</h3>
+      <p class="modal-subtitle">中村拓志 &amp; NAP 建築設計事務所 コンセプトサイト</p>
+      <div class="modal-body">
+        <p>建築設計事務所のブランドコンセプトを伝えるとともに、採用情報（求人要項、1日の流れ、選考プロセス）をLP形式で伝えるモダンなWebサイトです。</p>
+        <h4>主な実装機能</h4>
+        <ul>
+          <li>スクロールに連動した豊かなフェード＆スライドインアニメーション</li>
+          <li>表示時に実行される数値カウントアップ、SVGドーナツグラフ描画、ピクトグラム出現演出</li>
+          <li>CSS clip-path を用いた斜めスライス写真と多角形背景のスタイリッシュなコラージュデザイン</li>
+          <li>共通ヘッダー・フッターの非同期読み込みおよびアクティブリンク自動ハイライト</li>
+        </ul>
+        <h4>使用技術・ツール</h4>
+        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / Tailwind CSS (CDN) / GitHub Pages</p>
+      </div>
+    </div>
+  </div>
+
   <div class="works-modal" id="modal-shonen-yakyu-score" role="dialog" aria-modal="true" aria-labelledby="modal-shonen-yakyu-score-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">WEB APPLICATION // PWA</span>
       <h3 id="modal-shonen-yakyu-score-title">少年野球スコア管理 Webアプリ</h3>
       <p class="modal-subtitle">「少年野球スコア」— 早稲田式スコアブック自動作図・成績集計・チーム共有対応 PWA</p>
       <div class="modal-body">
@@ -961,7 +1232,8 @@
 
   <div class="works-modal" id="modal-madamis" role="dialog" aria-modal="true" aria-labelledby="modal-madamis-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">WEB APPLICATION // EC</span>
       <h3 id="modal-madamis-title">マダムズ・マーケット</h3>
       <p class="modal-subtitle">Supabaseを活用したECフリマプラットフォーム</p>
       <div class="modal-body">
@@ -983,7 +1255,8 @@
 
   <div class="works-modal" id="modal-recruitment" role="dialog" aria-modal="true" aria-labelledby="modal-recruitment-title">
     <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
+      <button type="button" class="modal-close" aria-label="閉じる">&times;</button>
+      <span class="modal-eyebrow">WEB APPLICATION // ATS</span>
       <h3 id="modal-recruitment-title">採用管理システム開発</h3>
       <p class="modal-subtitle">Next.js + Notion API フルスタックアプリ</p>
       <div class="modal-body">
@@ -1000,267 +1273,416 @@
       </div>
     </div>
   </div>
-
-  <div class="works-modal" id="modal-stitch" role="dialog" aria-modal="true" aria-labelledby="modal-stitch-title">
-    <div class="modal-content">
-      <button class="modal-close" aria-label="閉じる">&times;</button>
-      <h3 id="modal-stitch-title">建築設計事務所 コーポレート・採用サイト制作</h3>
-      <p class="modal-subtitle">中村拓志 &amp; NAP 建築設計事務所 コンセプトサイト</p>
-      <div class="modal-body">
-        <p>建築設計事務所のブランドコンセプトを伝えるとともに、採用情報（求人要項、1日の流れ、選考プロセス）をLP形式で伝えるモダンなWebサイトです。</p>
-        <h4>主な実装機能</h4>
-        <ul>
-          <li>スクロールに連動した豊かなフェード＆スライドインアニメーション</li>
-          <li>表示時に実行される数値カウントアップ、SVGドーナツグラフ描画、ピクトグラム出現演出</li>
-          <li>CSS clip-path を用いた斜めスライス写真と多角形背景のスタイリッシュなコラージュデザイン</li>
-          <li>共通ヘッダー・フッターの非同期読み込みおよびアクティブリンク自動ハイライト</li>
-        </ul>
-        <h4>使用技術・ツール</h4>
-        <p class="modal-tags">HTML5 / CSS3 (Vanilla) / JavaScript (Vanilla) / Tailwind CSS (CDN) / GitHub Pages</p>
-      </div>
-    </div>
-  </div>
 </div>
 
-<section id="about" class="reveal slide-right">
-  <div class="section-heading">
-    <span class="section-num">04</span>
-    <h2 class="section-title">About<span class="accent">.</span></h2>
-    <p class="section-subtitle">私について</p>
-  </div>
-
-  <!-- Large catchphrase -->
-  <p class="about-catch">「上流」から「実装」まで、<br>一貫して担える<br>エンジニア。</p>
-
-  <div class="about-layout">
-    <!-- Left column: avatar + stats + tools -->
-    <div class="about-left">
-      <div class="about-avatar">
-        <img src="images/profile.png" alt="AKIMOTO プロフィール画像">
+<!-- ==================== 04. ABOUT ==================== -->
+<section id="about" class="section-block">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-eyebrow-row">
+        <span class="section-code">04 // PROFILE</span>
+        <span class="section-line"></span>
       </div>
-      <div class="about-stats-card">
-        <div class="about-stat-item">
-          <span class="about-stat-num">3<span class="about-stat-unit">年</span></span>
-          <span class="about-stat-label">開発実務経験</span>
+      <div class="section-title-wrap">
+        <span class="section-bg-num" aria-hidden="true">04</span>
+        <h2 class="section-title kinetic-fill" data-text="About.">About<span class="accent-dot">.</span></h2>
+      </div>
+      <p class="section-subtitle">私について</p>
+    </div>
+
+    <!-- Scroll-lit Statement -->
+    <div class="about-statement" id="aboutStatement">
+      <span class="statement-line">「上流」から「実装」まで、</span>
+      <span class="statement-line">ビジネス課題に寄り添い、</span>
+      <span class="statement-line">一貫して形にするエンジニア。</span>
+    </div>
+
+    <div class="about-layout">
+      <!-- Left Column -->
+      <div class="about-left">
+        <div class="about-avatar-wrap">
+          <div class="avatar-orbit" aria-hidden="true"></div>
+          <div class="about-avatar">
+            <img src="images/profile.png" alt="AKIMOTO プロフィール画像" loading="lazy">
+          </div>
         </div>
-        <div class="about-stat-sep"></div>
-        <div class="about-stat-item">
-          <span class="about-stat-num">15<span class="about-stat-unit">+</span></span>
-          <span class="about-stat-label">制作実績</span>
+
+        <div class="about-stats-card spotlight-card">
+          <div class="card-glow"></div>
+          <div class="about-stat-item">
+            <span class="about-stat-num">3<span class="about-stat-unit">年+</span></span>
+            <span class="about-stat-label">開発実務経験</span>
+          </div>
+          <div class="about-stat-sep"></div>
+          <div class="about-stat-item">
+            <span class="about-stat-num">15<span class="about-stat-unit">+</span></span>
+            <span class="about-stat-label">制作実績</span>
+          </div>
+          <div class="about-stat-sep"></div>
+          <div class="about-stat-item">
+            <span class="about-stat-num">6</span>
+            <span class="about-stat-label">保有資格</span>
+          </div>
         </div>
-        <div class="about-stat-sep"></div>
-        <div class="about-stat-item">
-          <span class="about-stat-num">6</span>
-          <span class="about-stat-label">保有資格</span>
+
+        <div class="about-tools spotlight-card">
+          <div class="card-glow"></div>
+          <p class="about-tools-label">STACK &amp; TOOLS</p>
+          <div class="about-tools-list">
+            <span class="tool-chip">Java</span>
+            <span class="tool-chip">Spring Boot</span>
+            <span class="tool-chip">HTML / CSS</span>
+            <span class="tool-chip">JavaScript / TS</span>
+            <span class="tool-chip">Next.js / React</span>
+            <span class="tool-chip">Supabase</span>
+            <span class="tool-chip">Git / GitHub</span>
+            <span class="tool-chip">Claude AI</span>
+            <span class="tool-chip">Figma</span>
+          </div>
         </div>
       </div>
-      <div class="about-tools">
-        <p class="about-tools-label">使用技術 / ツール</p>
-        <div class="about-tools-list">
-          <span class="tool-chip">Java</span>
-          <span class="tool-chip">Spring Boot</span>
-          <span class="tool-chip">HTML / CSS</span>
-          <span class="tool-chip">JavaScript</span>
-          <span class="tool-chip">Git / GitHub</span>
-          <span class="tool-chip">Claude AI</span>
-          <span class="tool-chip">Figma</span>
+
+      <!-- Right Column -->
+      <div class="about-right">
+        <p class="about-intro">
+          はじめまして。<br>
+          ITコンサルタント &amp; フリーランスエンジニアの <span class="intro-name">AKIMOTO</span> です。
+        </p>
+
+        <!-- Scroll-drawing Glowing Timeline -->
+        <div class="about-timeline" id="careerTimeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <span class="timeline-label">01 // キャリアのスタート</span>
+              <h3 class="timeline-title">自動車ディーラー 営業職</h3>
+              <p class="timeline-desc">新卒で自動車販売会社へ入社。顧客折衝・提案営業を通じてコミュニケーション力と課題ヒアリングの基礎を培いました。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <span class="timeline-label">02 // エンジニア転向</span>
+              <h3 class="timeline-title">SE（システムエンジニア）</h3>
+              <p class="timeline-desc">IT業界へ転向し、約3年間 Java を中心とした業務システム開発に従事。設計・実装・テストを一貫して担当しました。</p>
+            </div>
+          </div>
+
+          <div class="timeline-item timeline-item--active">
+            <div class="timeline-dot"></div>
+            <div class="timeline-body">
+              <span class="timeline-label">03 // 現在</span>
+              <h3 class="timeline-title">ITコンサルタント &amp; フリーランスエンジニア</h3>
+              <p class="timeline-desc">上流工程（要件定義・設計）を軸に活動しながら、Web制作・Java開発・自社AIサービス運営・プログラミング指導も並行して承っています。単なる実装だけでなく「何を作るべきか」から一緒に考えます。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-meta spotlight-card">
+          <div class="card-glow"></div>
+          <div class="about-meta-row">
+            <span class="about-meta-key">対応規模</span>
+            <span class="about-meta-val">小〜中規模プロジェクト</span>
+          </div>
+          <div class="about-meta-row">
+            <span class="about-meta-key">対応エリア</span>
+            <span class="about-meta-val">全国対応（フルリモート）</span>
+          </div>
+          <div class="about-meta-row">
+            <span class="about-meta-key">連絡手段</span>
+            <span class="about-meta-val">メール・各種チャットツール</span>
+          </div>
+          <div class="about-meta-row">
+            <span class="about-meta-key">得意領域</span>
+            <span class="about-meta-val">Java 業務開発・Web制作・AI連携・プログラミング教育</span>
+          </div>
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Right column: intro + timeline + meta -->
-    <div class="about-right">
-      <p class="about-intro">はじめまして。<br>ITコンサルタント &amp; フリーランスエンジニアの <strong>AKIMOTO</strong> です。</p>
+<!-- ==================== 05. PROCESS ==================== -->
+<section id="process" class="section-block process-section">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-eyebrow-row">
+        <span class="section-code">05 // WORKFLOW</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="section-title-wrap">
+        <span class="section-bg-num" aria-hidden="true">05</span>
+        <h2 class="section-title kinetic-fill" data-text="Process.">Process<span class="accent-dot">.</span></h2>
+      </div>
+      <p class="section-subtitle">お問い合わせから納品まで、4つのステップで丁寧にサポートします</p>
+    </div>
 
-      <div class="about-timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-body">
-            <span class="timeline-label">キャリアのスタート</span>
-            <h3 class="timeline-title">自動車ディーラー 営業職</h3>
-            <p class="timeline-desc">新卒で自動車販売会社へ入社。顧客折衝・提案営業を通じてコミュニケーション力と課題ヒアリングの基礎を培いました。</p>
+    <div class="process-stage">
+      <!-- Animated Glowing Connector Line (Desktop) -->
+      <svg class="process-connector" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="60" y1="20" x2="940" y2="20" class="connector-base" />
+        <line x1="60" y1="20" x2="940" y2="20" class="connector-glow" id="processConnectorLine" />
+      </svg>
+
+      <div class="process-grid">
+        <article class="process-step-card spotlight-card">
+          <div class="card-glow"></div>
+          <div class="process-step-top">
+            <div class="process-step-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <span class="process-step-num">01</span>
           </div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-body">
-            <span class="timeline-label">転職</span>
-            <h3 class="timeline-title">SE（システムエンジニア）</h3>
-            <p class="timeline-desc">IT業界へ転向し、約3年間 Java を中心とした業務システム開発に従事。設計・実装・テストを一貫して担当しました。</p>
+          <h3 class="process-step-title">ヒアリング・<br>お問い合わせ</h3>
+          <p class="process-step-desc">フォームからご連絡ください。ご要望・課題・予算感などを丁寧にお伺いし、最適なプランをご提案します。</p>
+        </article>
+
+        <article class="process-step-card spotlight-card">
+          <div class="card-glow"></div>
+          <div class="process-step-top">
+            <div class="process-step-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <span class="process-step-num">02</span>
           </div>
-        </div>
-        <div class="timeline-item timeline-item--active">
-          <div class="timeline-dot"></div>
-          <div class="timeline-body">
-            <span class="timeline-label">現在</span>
-            <h3 class="timeline-title">ITコンサルタント &amp; フリーランスエンジニア</h3>
-            <p class="timeline-desc">上流工程（要件定義・設計）を軸に活動しながら、Web制作・Java開発・プログラミング指導も並行して承っています。単なる実装だけでなく「何を作るべきか」から一緒に考えます。</p>
+          <h3 class="process-step-title">お見積もり・<br>ご提案</h3>
+          <p class="process-step-desc">ヒアリング内容をもとに、最適な構成・スケジュール・お見積もりをご提示。ご納得いただけるまで調整します。</p>
+        </article>
+
+        <article class="process-step-card spotlight-card">
+          <div class="card-glow"></div>
+          <div class="process-step-top">
+            <div class="process-step-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <span class="process-step-num">03</span>
+          </div>
+          <h3 class="process-step-title">設計・制作</h3>
+          <p class="process-step-desc">ワイヤーフレーム・デザイン確認を経て、レスポンシブ・SEO・動きに配慮した実装を進めます。進捗は都度共有します。</p>
+        </article>
+
+        <article class="process-step-card spotlight-card">
+          <div class="card-glow"></div>
+          <div class="process-step-top">
+            <div class="process-step-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="process-step-num">04</span>
+          </div>
+          <h3 class="process-step-title">ご確認・納品</h3>
+          <p class="process-step-desc">テスト環境でご確認後、本番反映・公開・運用引き継ぎまでサポート。公開後のフォローも対応します。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 06. FAQ ==================== -->
+<section id="faq" class="section-block">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-eyebrow-row">
+        <span class="section-code">06 // QUESTIONS</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="section-title-wrap">
+        <span class="section-bg-num" aria-hidden="true">06</span>
+        <h2 class="section-title kinetic-fill" data-text="FAQ.">FAQ<span class="accent-dot">.</span></h2>
+      </div>
+      <p class="section-subtitle">よくあるご質問</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span class="faq-q-num">Q1</span>
+          <span class="faq-q-text">制作費用はどのくらいですか？</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            サイトの規模やページ数、機能要件によって異なります。LP・コーポレートサイトの参考価格をご案内できますので、まずはご相談ください。
           </div>
         </div>
       </div>
 
-      <div class="about-meta">
-        <div class="about-meta-row">
-          <span class="about-meta-key">対応規模</span>
-          <span class="about-meta-val">小〜中規模プロジェクト</span>
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span class="faq-q-num">Q2</span>
+          <span class="faq-q-text">納期の目安はどのくらいですか？</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            小〜中規模のサイトであれば、ヒアリング完了からおよそ4〜8週間が目安です。お急ぎの場合もご相談ください。
+          </div>
         </div>
-        <div class="about-meta-row">
-          <span class="about-meta-key">対応エリア</span>
-          <span class="about-meta-val">全国対応（フルリモート）</span>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span class="faq-q-num">Q3</span>
+          <span class="faq-q-text">デザインだけ・実装だけの依頼も可能ですか？</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            はい、デザインカンプからの実装、既存サイトの部分改修など部分的なご依頼にも対応しています。
+          </div>
         </div>
-        <div class="about-meta-row">
-          <span class="about-meta-key">連絡手段</span>
-          <span class="about-meta-val">メール・各種チャットツール</span>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span class="faq-q-num">Q4</span>
+          <span class="faq-q-text">公開後の保守・運用も依頼できますか？</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            軽微な更新・保守、機能追加のご相談も承ります。月額の保守契約・スポット対応のどちらにも対応可能です。
+          </div>
         </div>
-        <div class="about-meta-row">
-          <span class="about-meta-key">得意領域</span>
-          <span class="about-meta-val">Java 業務開発・コーポレートサイト・プログラミング教育</span>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span class="faq-q-num">Q5</span>
+          <span class="faq-q-text">対応エリアはどこですか？</span>
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-panel-inner">
+            全国対応・フルリモートで進めています。打ち合わせはZoom／Google Meet／各種チャットツールに対応しています。
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="process" class="reveal slide-up">
-  <div class="process-inner">
-    <div class="process-header">
-      <span class="section-num">05</span>
-      <p class="process-eyebrow">PROCESS</p>
-      <h2 class="process-main-title">制作の流れ</h2>
-      <p class="process-lead">お問い合わせから納品まで、丁寧にサポートします。</p>
-    </div>
-    <div class="process-grid stagger">
-      <div class="process-step-card">
-        <div class="process-step-top">
-          <div class="process-step-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-          </div>
-          <span class="process-step-num">01</span>
+<!-- ==================== HEARING BANNER ==================== -->
+<section class="section-block hearing-section">
+  <div class="container">
+    <div class="hearing-card">
+      <div class="hearing-aurora" aria-hidden="true"></div>
+      <div class="hearing-inner">
+        <div class="hearing-icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
         </div>
-        <h3 class="process-step-title">ヒアリング・<br>お問い合わせ</h3>
-        <p class="process-step-desc">フォームからご連絡ください。ご要望・課題・予算感などを丁寧にお伺いし、最適なプランをご提案します。</p>
-      </div>
-      <div class="process-step-card">
-        <div class="process-step-top">
-          <div class="process-step-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <div class="hearing-body">
+          <p class="hearing-eyebrow">FOR WEB PRODUCTION INQUIRIES</p>
+          <h2 class="hearing-title">Web制作のご依頼をお考えの方へ<br>ヒアリングシートにご記入ください</h2>
+          <p class="hearing-desc">サイトの目的・ターゲット・予算・スケジュールなどを事前にご記入いただくことで、より的確なご提案が可能になります。所要時間は10〜15分ほどです。</p>
+          <div class="hearing-actions">
+            <a href="https://akimotow0810.github.io/client-intake-form/" target="_blank" rel="noopener" class="btn-primary magnetic" data-strength="0.25" data-cursor="FORM">
+              <span class="btn-bg"></span>
+              <span class="btn-content">
+                ヒアリングシートに記入する
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+            <p class="hearing-note">※ 一般的なお問い合わせは下記のContactフォームからどうぞ</p>
           </div>
-          <span class="process-step-num">02</span>
         </div>
-        <h3 class="process-step-title">お見積もり・<br>ご提案</h3>
-        <p class="process-step-desc">ヒアリング内容をもとに、最適な構成・スケジュール・お見積もりをご提示。ご納得いただけるまで調整します。</p>
-      </div>
-      <div class="process-step-card">
-        <div class="process-step-top">
-          <div class="process-step-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </div>
-          <span class="process-step-num">03</span>
-        </div>
-        <h3 class="process-step-title">設計・制作</h3>
-        <p class="process-step-desc">ワイヤーフレーム・デザイン確認を経て、レスポンシブ・SEOに配慮した実装を進めます。進捗は都度共有します。</p>
-      </div>
-      <div class="process-step-card">
-        <div class="process-step-top">
-          <div class="process-step-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <span class="process-step-num">04</span>
-        </div>
-        <h3 class="process-step-title">ご確認・納品</h3>
-        <p class="process-step-desc">テスト環境でご確認後、本番反映・公開・運用引き継ぎまでサポート。公開後のフォローも対応します。</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="faq" class="reveal slide-left">
-  <div class="section-heading">
-    <span class="section-num">06</span>
-    <h2 class="section-title">FAQ<span class="accent">.</span></h2>
-    <p class="section-subtitle">よくあるご質問</p>
-  </div>
-  <div class="faq-list stagger">
-    <details class="faq">
-      <summary>制作費用はどのくらいですか？</summary>
-      <div class="faq-body">サイトの規模やページ数、機能要件によって異なります。LP・コーポレートサイトの参考価格をご案内できますので、まずはご相談ください。</div>
-    </details>
-    <details class="faq">
-      <summary>納期の目安はどのくらいですか？</summary>
-      <div class="faq-body">小〜中規模のサイトであれば、ヒアリング完了からおよそ4〜8週間が目安です。お急ぎの場合もご相談ください。</div>
-    </details>
-    <details class="faq">
-      <summary>デザインだけ・実装だけの依頼も可能ですか？</summary>
-      <div class="faq-body">はい、デザインカンプからの実装、既存サイトの部分改修など部分的なご依頼にも対応しています。</div>
-    </details>
-    <details class="faq">
-      <summary>公開後の保守・運用も依頼できますか？</summary>
-      <div class="faq-body">軽微な更新・保守、機能追加のご相談も承ります。月額の保守契約・スポット対応のどちらにも対応可能です。</div>
-    </details>
-    <details class="faq">
-      <summary>対応エリアはどこですか？</summary>
-      <div class="faq-body">全国対応・フルリモートで進めています。打ち合わせはZoom／Google Meet／各種チャットツールに対応しています。</div>
-    </details>
+<!-- ==================== 07. CONTACT ==================== -->
+<section id="contact" class="section-block contact-section">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-eyebrow-row">
+        <span class="section-code">07 // GET IN TOUCH</span>
+        <span class="section-line"></span>
+      </div>
+      <div class="section-title-wrap">
+        <span class="section-bg-num" aria-hidden="true">07</span>
+        <h2 class="section-title kinetic-fill" data-text="Contact.">Contact<span class="accent-dot">.</span></h2>
+      </div>
+      <p class="section-subtitle">お問い合わせ</p>
+    </div>
+
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h3 class="contact-catch">まずはお気軽に<br>ご相談ください。</h3>
+        <p class="contact-lead">予算・納期・要件がまだ固まっていなくても大丈夫です。「こんなものを作りたい」「既存サイトを改善したい」という段階からご相談をお受けしています。通常2営業日以内にご返信します。</p>
+        <div class="contact-status-pill">
+          <span class="tag-pulse"></span>
+          <span>現在、新規案件のご相談を受付中です</span>
+        </div>
+      </div>
+
+      <form class="contact-form spotlight-card" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <div class="card-glow"></div>
+        <input type="hidden" name="access_key" value="f305bb68-110e-4117-8c30-acd39aeafeaa">
+        <input type="hidden" name="subject" value="【ポートフォリオ】お問い合わせがありました">
+        <input type="hidden" name="from_name" value="AKIMOTO Portfolio">
+        <input type="hidden" name="_next" value="https://akimotow0810.github.io/portfolio/?sent=1#contact">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="form-group">
+          <label for="name">お名前 <span class="required">*</span></label>
+          <input type="text" id="name" name="name" placeholder="例）山田 太郎" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">メールアドレス <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="example@domain.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="message">メッセージ <span class="required">*</span></label>
+          <textarea id="message" name="message" placeholder="ご依頼内容・ご予算感・ご希望の納期などをお知らせください" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary form-submit magnetic" data-strength="0.2" data-cursor="SEND">
+          <span class="btn-bg"></span>
+          <span class="btn-content">
+            送信する
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </span>
+        </button>
+
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 </section>
 
-<section class="hearing-banner">
-  <div class="hearing-card">
-    <div class="hearing-icon">📋</div>
-    <div class="hearing-body">
-      <p class="hearing-eyebrow">Web制作のご依頼をお考えの方へ</p>
-      <h2 class="hearing-title">ヒアリングシートに<br>ご記入ください</h2>
-      <p class="hearing-desc">サイトの目的・ターゲット・予算・スケジュールなどを事前にご記入いただくことで、より的確なご提案が可能になります。所要時間は10〜15分ほどです。</p>
-      <div class="hearing-actions">
-        <a href="https://akimotow0810.github.io/client-intake-form/" target="_blank" rel="noopener" class="cta">
-          ヒアリングシートに記入する
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-        <p class="hearing-note">※ 一般的なお問い合わせは下記のContactフォームからどうぞ</p>
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-giant-brand" aria-hidden="true">AKIMOTO<span>.</span></div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 AKIMOTO. All Rights Reserved.</p>
+      <div class="footer-links">
+        <a href="#skills">Skills</a>
+        <a href="#certs">Certs</a>
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </div>
     </div>
   </div>
-</section>
-
-<section id="contact" class="reveal slide-up">
-  <div class="section-heading">
-    <span class="section-num">07</span>
-    <h2 class="section-title">Contact<span class="accent">.</span></h2>
-    <p class="section-subtitle">お問い合わせ</p>
-  </div>
-  <p class="contact-lead">予算・納期・要件がまだ固まっていなくても大丈夫です。「こんなものを作りたい」という段階からご相談をお受けしています。通常2営業日以内にご返信します。</p>
-  <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-    <input type="hidden" name="access_key" value="f305bb68-110e-4117-8c30-acd39aeafeaa">
-    <input type="hidden" name="subject" value="【ポートフォリオ】お問い合わせがありました">
-    <input type="hidden" name="from_name" value="AKIMOTO Portfolio">
-    <input type="hidden" name="_next" value="https://akimotow0810.github.io/portfolio/?sent=1#contact">
-    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-    <div class="form-group">
-      <label for="name">お名前<span class="required">*</span></label>
-      <input type="text" id="name" name="name" required autocomplete="name">
-    </div>
-    <div class="form-group">
-      <label for="email">メールアドレス<span class="required">*</span></label>
-      <input type="email" id="email" name="email" required autocomplete="email">
-    </div>
-    <div class="form-group">
-      <label for="message">メッセージ<span class="required">*</span></label>
-      <textarea id="message" name="message" placeholder="ご依頼内容・ご予算感・ご希望の納期などをお知らせください" required></textarea>
-    </div>
-    <button type="submit" class="cta form-submit">
-      送信する
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-    </button>
-    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-  </form>
-</section>
-
-<footer>
-  © 2026 AKIMOTO. All Rights Reserved.
 </footer>
 
-<button class="to-top" id="toTop" aria-label="トップへ戻る">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+<!-- Scroll Progress Ring Back-to-Top Button -->
+<button type="button" class="to-top magnetic" id="toTop" aria-label="トップへ戻る" data-strength="0.35" data-cursor="TOP">
+  <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+    <circle cx="24" cy="24" r="21" class="ring-bg"/>
+    <circle cx="24" cy="24" r="21" class="ring-fg" id="toTopProgress"/>
+  </svg>
+  <svg class="to-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
 </button>
 
 </body>
